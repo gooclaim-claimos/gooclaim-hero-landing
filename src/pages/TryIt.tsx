@@ -16,7 +16,7 @@ import { useEventLog } from "@/demo/useEventLog";
 const SEO_TRY: PageSEO = {
   title: "Try it live · Gooclaim OS",
   description:
-    "Be the member: ask about a sample health claim on a messaging channel or a 30-second voice call, in English, Hindi or Hinglish — consent first, messages checked against the record before they are sent, calls that answer only from the claim, every step on the audit ledger.",
+    "Be the member: ask about a sample health claim on a messaging channel or in a 30-second voice call, in English, Hindi or Hinglish, with consent first.",
   keywords: "Gooclaim OS demo, claims chatbot demo, insurance voice agent demo, Hindi claims assistant",
 };
 

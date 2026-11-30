@@ -14,7 +14,7 @@ import { mono } from "@/demo/tryTheme";
 const SEO_CALL: PageSEO = {
   title: "Call the voice agent · Gooclaim OS",
   description:
-    "A 30-second trial call with the live Gooclaim OS voice agent, in early access: a one-time code before any claim detail, answers read from the claim record, and English, Hindi or Hinglish — switch mid-call and it follows.",
+    "A 30-second trial call with the Gooclaim OS voice agent: a one-time code before any claim detail, answers from the claim, in English, Hindi or Hinglish.",
   keywords: "insurance voice agent, claims helpline AI, Hindi voice agent, voice AI for TPAs",
 };
 

@@ -39,7 +39,7 @@ export const SEO_HOME: PageSEO = {
 export const SEO_INDIA: PageSEO = {
   title: "Gooclaim OS India · The Claim OS for India's TPAs and insurers",
   description:
-    "Gooclaim OS for India: IRDAI's 1-hour, 3-hour and 15-day clocks on every claim, DPDP consent before a word, and members answered on messaging tools and email in English, Hindi and Hinglish.",
+    "Gooclaim OS for India: IRDAI's 1-hour, 3-hour and 15-day clocks on every claim, DPDP consent first, and answers in English, Hindi and Hinglish.",
   keywords:
     "claims automation India, IRDAI cashless, IRDAI 15 days, DPDP compliance, TPA software India, health insurance claims India",
   ogImage: "/og-india-v2.png",
@@ -49,7 +49,7 @@ export const SEO_INDIA: PageSEO = {
 export const SEO_PRICING: PageSEO = {
   title: "Pricing · Gooclaim OS",
   description:
-    "Engagement modes for TPAs and insurers — Pilot, Production, Enterprise. Custom quotes shaped to your channels, verticals and volume. Book a 20-minute walkthrough.",
+    "Engagement modes for TPAs and insurers: Pilot, Production, Enterprise. Custom quotes for your channels and volume. Book a 20-minute walkthrough.",
   keywords: "Gooclaim OS pricing, insurance AI pricing, TPA software pricing",
 };
 
@@ -84,7 +84,7 @@ export const SEO_TERMS: PageSEO = {
 export const SEO_PLATFORM: PageSEO = {
   title: "Platform · Gooclaim OS",
   description:
-    "Gooclaim OS is a Claim OS: one multi-agent core that reads any claims system, answers on messaging tools and email, and checks every message before it leaves. Seven layers, one audit ledger.",
+    "Gooclaim OS is a Claim OS: one multi-agent core that reads any claims system, answers on messaging tools and email, and checks every message first.",
   keywords:
     "claims operating system, claims automation platform, insurance AI platform, TPA software, claims CMS integration",
 };
@@ -92,21 +92,21 @@ export const SEO_PLATFORM: PageSEO = {
 export const SEO_ORION: PageSEO = {
   title: "Orion · The AI claims coworker · Gooclaim OS",
   description:
-    "Orion works beside your claims staff — Work Pulse with legal clocks, a live claim brief, the next safe step with its evidence, and answers from your own policy library. A person always decides.",
+    "Orion works beside your claims staff: legal clocks on their work, a live claim brief, the next safe step with evidence, and answers from your own policies.",
   keywords: "AI claims coworker, claims copilot, TPA staff AI, claims operations AI, Orion Gooclaim",
 };
 
 export const SEO_SECURITY: PageSEO = {
   title: "Security & compliance · Gooclaim OS",
   description:
-    "How Gooclaim OS protects claims data: read-only to your claims system, strict per-tenant isolation, masked personal numbers, encryption at rest, consent first and an append-only audit trail — plus legal clocks on every claim.",
+    "How Gooclaim OS protects claims data: read-only to your claims system, per-tenant isolation, encryption, consent first and an append-only audit trail.",
   keywords: "insurance data security, data protection, claims compliance, claims data protection, audit trail",
 };
 
 export function buildUseCaseSEO(slug: string, label: string): PageSEO {
   return {
     title: `${label} · Solutions · Gooclaim OS`,
-    description: `Gooclaim OS for ${label}. The agentic claims operating system built for TPAs and insurers to handle ${label.toLowerCase()} workflows end-to-end — multi-channel, audit-grade, compliant by design.`,
+    description: `Gooclaim OS for ${label}: the agentic claims operating system for ${label.toLowerCase()} claims work, multi-channel, audit-grade and compliant by design.`,
     keywords: `Gooclaim OS ${label}, ${label} insurance AI, claims automation ${label}`,
     ogImage: `/og-home-v3.png`,
     ...(slug ? {} : {}),

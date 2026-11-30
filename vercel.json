@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/favicon.ico", "destination": "https://assets.gooclaim.com/gooclaim/brand/logo-v3.png" }
+  ],
   "redirects": [
     { "source": "/use-cases/life", "destination": "/", "permanent": true },
     { "source": "/use-cases/motor", "destination": "/", "permanent": true },
