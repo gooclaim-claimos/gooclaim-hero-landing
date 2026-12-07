@@ -61,6 +61,14 @@ export const SEO_DEMO: PageSEO = {
     "Gooclaim OS demo, claims AI demo, insurance automation demo, TPA software demo",
 };
 
+export const SEO_HOSPITAL_CONNECT: PageSEO = {
+  title: "Talk to us · Gooclaim OS for hospitals",
+  description:
+    "Leave your details and our team will reach out to plan a 20-minute walkthrough of Gooclaim OS for your hospital's insurance desk.",
+  keywords:
+    "Gooclaim OS hospitals, hospital insurance desk, cashless pre-authorisation, hospital TPA desk software",
+};
+
 export const SEO_COMPLIANCE: PageSEO = {
   title: "Compliance in India · IRDAI + DPDP · Gooclaim OS",
   description:

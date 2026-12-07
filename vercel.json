@@ -3,6 +3,8 @@
   "redirects": [
     { "source": "/use-cases/life", "destination": "/", "permanent": true },
     { "source": "/use-cases/motor", "destination": "/", "permanent": true },
-    { "source": "/use-cases/:slug", "destination": "/solutions/:slug", "permanent": true }
+    { "source": "/use-cases/:slug", "destination": "/solutions/:slug", "permanent": true },
+    { "source": "/q/hop", "destination": "/hospitals/connect?utm_source=event&utm_medium=print&utm_campaign=hospital-one-pager", "permanent": false },
+    { "source": "/q/hb", "destination": "/hospitals/connect?utm_source=brochure&utm_medium=print&utm_campaign=hospital-brochure", "permanent": false }
   ]
 }
