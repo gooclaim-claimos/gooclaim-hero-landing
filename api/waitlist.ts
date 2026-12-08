@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { leadMessage, postToSlack } from "./_slack";
+import { leadMessage, postToSlack } from "./_slack.js";
 
 interface Payload {
   name?: string;

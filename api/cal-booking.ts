@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { bookingMessage, postToSlack, type BookingForSlack } from "./_slack";
+import { bookingMessage, postToSlack, type BookingForSlack } from "./_slack.js";
 
 /**
  * POST /api/cal-booking — Cal.com calls this when a walkthrough is booked,
