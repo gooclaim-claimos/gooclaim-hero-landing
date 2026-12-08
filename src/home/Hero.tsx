@@ -1,6 +1,9 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { ALL_CONNECTORS } from "@/data/connectors";
+import FloatingIcons, { type Floater } from "@/effects/FloatingIcons";
 import Magnetic from "@/effects/Magnetic";
+import ConnectorIcon from "@/site/ConnectorIcon";
 import { openWaitlist } from "@/lib/waitlist";
 import ClaimsBoard from "./ClaimsBoard";
 import { mono, t } from "./theme";
@@ -17,6 +20,26 @@ const BUILT_FOR = [
   { label: "Hospitals", to: "/solutions/hospitals" },
 ];
 
+/**
+ * Real connectors (data/connectors.ts) hanging around the board, near and far.
+ * Placed in the hero's edges and around the board so they never sit on text.
+ */
+const FLOAT_AT: [string, number, number, number][] = [
+  ["whatsapp", 90, 15, 0.95],
+  ["gmail", 63, 11, 0.55],
+  ["slack", 77, 7, 0.2],
+  ["sharepoint", 96, 50, 0.75],
+  ["salesforce", 91, 86, 0.6],
+  ["zendesk", 67, 92, 0.25],
+  ["google_drive", 4, 20, 0.15],
+  ["outlook_mail", 5, 84, 0.3],
+  ["jira", 54, 94, 0.1],
+];
+const FLOATERS: Floater[] = FLOAT_AT.flatMap(([id, x, y, depth]) => {
+  const c = ALL_CONNECTORS.find((k) => k.id === id);
+  return c ? [{ key: id, x, y, depth, label: c.name, node: <ConnectorIcon c={c} size={Math.round(22 + depth * 10)} /> }] : [];
+});
+
 const grad: CSSProperties = { backgroundImage: t.osGrad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
 const glassPill: CSSProperties = { border: `1px solid ${t.border}`, background: t.osGlass, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" };
 
@@ -24,6 +47,7 @@ export const heroCss =
   `.gc-hero{min-height:calc(100svh - var(--gc-chrome,104px))}` +
   `.gc-hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center}` +
   `.gc-hero h1{font-size:clamp(40px,min(4.1vw,8vh),80px)}.gc-hero h1 .gc-line{white-space:nowrap}@media (min-width:1024px){.gc-hero h1 .gc-line{display:inline-block}}` +
+  `@media (max-width:1179px){.gc-hero-floats{display:none}}` +
   `@media (max-width:1023px){.gc-hero{min-height:0}.gc-hero-grid{grid-template-columns:minmax(0,1fr);text-align:center}.gc-hero-copy{align-items:center!important}.gc-hero-row{justify-content:center}.gc-hero-board{justify-content:center}}` +
   `@media (max-height:720px) and (min-width:1024px){.gc-hero-lead{font-size:16px!important;margin-top:16px!important}.gc-hero-ctas{margin-top:22px!important}}`;
 
@@ -35,6 +59,8 @@ export default function Hero() {
       <div aria-hidden="true" style={{ position: "absolute", width: 620, height: 620, right: "-6%", top: "8%", borderRadius: 999, background: t.meshA, animation: "gcDrift 18s ease-in-out infinite" }} />
       <div aria-hidden="true" style={{ position: "absolute", width: 520, height: 520, right: "18%", bottom: "-22%", borderRadius: 999, background: t.meshB, animation: "gcDrift 22s ease-in-out infinite reverse" }} />
       <div aria-hidden="true" style={{ position: "absolute", width: 480, height: 480, left: "-10%", top: "-18%", borderRadius: 999, background: t.meshC }} />
+
+      <FloatingIcons className="gc-hero-floats" items={FLOATERS} tile={{ bg: t.glassStrong, border: t.glassLine, shadow: t.floatShadow, label: t.text2 }} />
 
       <div className="gc-hero-grid" style={{ position: "relative", width: "100%", maxWidth: 1240, margin: "0 auto", padding: "clamp(40px, 6vh, 72px) clamp(16px, 4vw, 40px)" }}>
         <div className="gc-hero-copy" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>

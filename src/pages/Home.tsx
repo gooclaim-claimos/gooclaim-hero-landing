@@ -9,6 +9,7 @@ import { ThemeStyle } from "@/theme/ThemeProvider";
 import Hero from "@/home/Hero";
 import Problem, { TrustStrip } from "@/home/Problem";
 import HowItFits from "@/home/HowItFits";
+import Connects from "@/home/Connects";
 import ThreeJobs from "@/home/ThreeJobs";
 import HowTheAiWorks from "@/home/HowTheAiWorks";
 import { GoingLive, Voice, Walkthrough } from "@/home/VoiceAndLaunch";
@@ -34,6 +35,7 @@ export default function Home() {
           <TrustStrip />
           <Problem />
           <HowItFits />
+          <Connects />
           <ThreeJobs />
           <HowTheAiWorks />
           <Voice />
