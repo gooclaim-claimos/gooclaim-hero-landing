@@ -244,7 +244,10 @@ export default function Privacy() {
           any notes you add; plus which button on the site you used and
           the campaign tags in the link that brought you here (such as{" "}
           <code>utm_source</code>). These tags are read from the link itself;
-          we do not set cookies to track you.
+          we do not set cookies to track you. If you use our form for
+          hospitals, we also collect your mobile number, your hospital&rsquo;s
+          city, and a record of your consent: the notice text you agreed to
+          and when.
         </li>
         <li>
           <strong>Why</strong> — to reply to you, arrange a walkthrough and
@@ -254,9 +257,11 @@ export default function Privacy() {
         <li>
           <strong>Where it goes</strong> — the website runs on Vercel; walkthrough
           requests are kept in a Google Sheet in our Google account and emails
-          are sent through Resend. If you pick a time, the booking is handled
-          by Cal.com and added to our Google Calendar. These providers may
-          process data outside India.
+          are sent through Resend. Each new request, and each booking, is also
+          posted to our team&rsquo;s Slack workspace so the right person can
+          reach you. If you pick a time, the booking is handled by Cal.com and
+          added to our Google Calendar. These providers may process data
+          outside India.
         </li>
         <li>
           <strong>How long</strong> — until you ask us to remove it, or when we

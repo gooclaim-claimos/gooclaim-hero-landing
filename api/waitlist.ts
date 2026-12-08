@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { leadMessage, postToSlack } from "./_slack";
 
 interface Payload {
   name?: string;
@@ -7,6 +8,24 @@ interface Payload {
   role?: string;
   monthly_claim_volume?: string;
   source?: string;
+  /** The hospital form (/hospitals/connect) also sends these. */
+  phone?: string;
+  city?: string;
+  segment?: string;
+  /** "yes" once stored; the form sends `true`. */
+  consent?: string | boolean;
+  consent_version?: string;
+  consent_at?: string;
+}
+
+/** What is saved and sent on: every field a string, "" when not given. */
+type Lead = { [K in keyof Payload]-?: string };
+
+/** The ten digits of an Indian mobile number, or "" when it is not one. */
+function indianMobile(raw: string): string {
+  let d = raw.replace(/\D/g, "");
+  if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+  return /^[6-9]\d{9}$/.test(d) ? d : "";
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -118,7 +137,7 @@ ${args.footerHtml}
 </html>`;
 }
 
-function notifyHtml(p: Required<Payload>): string {
+function notifyHtml(p: Lead): string {
   const submittedAt = new Date().toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     day: "2-digit",
@@ -132,9 +151,12 @@ function notifyHtml(p: Required<Payload>): string {
   const rows: Array<[string, string]> = [
     ["Name", p.name],
     ["Work email", p.work_email],
-    ["Company", p.company],
+    ...(p.phone ? ([["Mobile", p.phone]] as Array<[string, string]>) : []),
+    [p.segment === "hospital" ? "Hospital" : "Company", p.company],
+    ...(p.city ? ([["City", p.city]] as Array<[string, string]>) : []),
     ["Role", p.role || "—"],
     ["Claim volume", p.monthly_claim_volume || "—"],
+    ...(p.consent ? ([["Consent", `Yes · ${p.consent_version || "text not recorded"}`]] as Array<[string, string]>) : []),
     ["Source", p.source],
     ["Submitted", `${submittedAt} IST`],
   ];
@@ -177,13 +199,15 @@ function notifyHtml(p: Required<Payload>): string {
   });
 }
 
-function notifyText(p: Required<Payload>): string {
+function notifyText(p: Lead): string {
   return [
     "New Gooclaim OS walkthrough request",
     "",
     `Name:          ${p.name}`,
     `Work email:    ${p.work_email}`,
+    ...(p.phone ? [`Mobile:        ${p.phone}`] : []),
     `Company:       ${p.company}`,
+    ...(p.city ? [`City:          ${p.city}`] : []),
     `Role:          ${p.role || "—"}`,
     `Claim volume:  ${p.monthly_claim_volume || "—"}`,
     `Source:        ${p.source}`,
@@ -192,14 +216,18 @@ function notifyText(p: Required<Payload>): string {
   ].join("\n");
 }
 
-function userHtml(name: string): string {
+function userHtml(name: string, hospital: boolean): string {
   const firstName = (name || "").split(" ")[0] || "there";
 
   const bodyHtml = `
             <div style="display:inline-block;padding:4px 10px;background-color:#ecfdf5;color:#059669;font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;border-radius:999px;margin-bottom:14px">Walkthrough request received</div>
             <h1 style="margin:0 0 18px;font-size:24px;font-weight:600;color:#0f172a;letter-spacing:-0.015em;line-height:1.25">Hi ${esc(firstName)} — welcome to Gooclaim.</h1>
 
-            <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.65">Thanks for asking for a walkthrough. We work with a small number of TPAs and insurers at a time — on operations where we can actually move the needle on turnaround, channel coverage, and audit posture.</p>
+            <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.65">${
+              hospital
+                ? "Thanks for your interest in Gooclaim OS for hospitals. Our hospital workflows are built, founding pilots are open, and our team will reach out to plan a 20-minute walkthrough around your hospital."
+                : "Thanks for asking for a walkthrough. We work with a small number of TPAs and insurers at a time — on operations where we can actually move the needle on turnaround, channel coverage, and audit posture."
+            }</p>
 
             <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.65">${
               BOOKING_URL
@@ -209,7 +237,11 @@ function userHtml(name: string): string {
 
             <div style="margin:24px 0;padding:18px 20px;background-color:#f9fafb;border:1px solid #eef0f3;border-radius:10px">
               <div style="font-size:11px;font-weight:600;color:#6b7280;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px">Before we meet</div>
-              <p style="margin:0;color:#4b5563;font-size:14px;line-height:1.6">Reply to this email with the workflow that costs your team the most — claim status, pending documents, query reasons, insurance questions, complaints, or one that is not on this list. We&rsquo;ll show it first.</p>
+              <p style="margin:0;color:#4b5563;font-size:14px;line-height:1.6">${
+                hospital
+                  ? "Reply to this email with your hospital system and the insurers and TPAs you work with most. We&rsquo;ll shape the walkthrough around them."
+                  : "Reply to this email with the workflow that costs your team the most — claim status, pending documents, query reasons, insurance questions, complaints, or one that is not on this list. We&rsquo;ll show it first."
+              }</p>
             </div>
 
             <p style="margin:24px 0 6px;color:#374151;font-size:15px;line-height:1.65">— Kumar Mayank</p>
@@ -234,14 +266,22 @@ function userHtml(name: string): string {
   });
 }
 
-function userText(name: string): string {
+function userText(name: string, hospital: boolean): string {
   const firstName = (name || "").split(" ")[0] || "there";
   return [
     `Hi ${firstName} — welcome to Gooclaim.`,
     "",
-    "Thanks for asking for a walkthrough. We work with a small number of TPAs",
-    "and insurers at a time, on operations where we can actually move the",
-    "needle on turnaround, channel coverage, and audit posture.",
+    ...(hospital
+      ? [
+          "Thanks for your interest in Gooclaim OS for hospitals. Our hospital",
+          "workflows are built, founding pilots are open, and our team will reach",
+          "out to plan a 20-minute walkthrough around your hospital.",
+        ]
+      : [
+          "Thanks for asking for a walkthrough. We work with a small number of TPAs",
+          "and insurers at a time, on operations where we can actually move the",
+          "needle on turnaround, channel coverage, and audit posture.",
+        ]),
     "",
     ...(BOOKING_URL
       ? [`Pick a 20-minute slot that suits you: ${BOOKING_URL}`, "If none fits, reply and we'll find one."]
@@ -296,7 +336,7 @@ async function sendEmail(args: {
   }
 }
 
-async function writeToSheets(webhookUrl: string, secret: string, p: Required<Payload>): Promise<{ ok: boolean; error?: string }> {
+async function writeToSheets(webhookUrl: string, secret: string, p: Lead): Promise<{ ok: boolean; error?: string }> {
   try {
     const r = await fetch(webhookUrl, {
       method: "POST",
@@ -348,12 +388,27 @@ export default async function handler(
   const monthly_claim_volume = (body.monthly_claim_volume || "").trim().slice(0, 60);
   // The button, plus the landing link's campaign tags (utm_*) when there were any.
   const source = (body.source || "hero-landing").trim().slice(0, 240);
+  const segment = body.segment === "hospital" ? "hospital" : "";
+  const mobile = indianMobile(String(body.phone || ""));
+  const phone = mobile ? `+91 ${mobile.slice(0, 5)} ${mobile.slice(5)}` : String(body.phone || "").replace(/[^\d+ ]/g, "").trim().slice(0, 20);
+  const city = String(body.city || "").trim().slice(0, 80);
+  const consent = body.consent === true || body.consent === "yes" ? "yes" : "";
+  const consent_version = consent ? String(body.consent_version || "").replace(/[^\w.-]/g, "").slice(0, 60) : "";
+  const consent_at = consent ? new Date().toISOString() : "";
 
   if (!name) return send(res, 400, { ok: false, error: "name_required" });
   if (!EMAIL_RE.test(work_email)) return send(res, 400, { ok: false, error: "invalid_email" });
   if (!company) return send(res, 400, { ok: false, error: "company_required" });
+  // The hospital form asks for these; the team calls, and may only with the person's consent.
+  if (segment === "hospital" && !mobile) return send(res, 400, { ok: false, error: "mobile_required" });
+  if (segment === "hospital" && !city) return send(res, 400, { ok: false, error: "city_required" });
+  if (segment === "hospital" && !consent) return send(res, 400, { ok: false, error: "consent_required" });
 
-  const payload: Required<Payload> = { name, work_email, company, role, monthly_claim_volume, source };
+  const payload: Lead = {
+    name, work_email, company, role, monthly_claim_volume, source,
+    phone, city, segment, consent, consent_version, consent_at,
+  };
+  const hospital = segment === "hospital";
 
   const SHEETS_WEBHOOK_URL = process.env.SHEETS_WEBHOOK_URL;
   const SHEETS_SHARED_SECRET = process.env.SHEETS_SHARED_SECRET;
@@ -372,12 +427,13 @@ export default async function handler(
     console.error("[waitlist] sheets write failed:", sheets.error);
   }
 
-  const [notify, confirm] = await Promise.all([
+  const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
+  const [notify, confirm, slack] = await Promise.all([
     sendEmail({
       apiKey: RESEND_API_KEY,
       from: FROM_EMAIL,
       to: NOTIFY_EMAIL,
-      subject: `New walkthrough request · ${name} (${company})`,
+      subject: `New ${hospital ? "hospital lead" : "walkthrough request"} · ${name} (${company})`,
       html: notifyHtml(payload),
       text: notifyText(payload),
       replyTo: work_email,
@@ -387,14 +443,17 @@ export default async function handler(
       from: FROM_EMAIL,
       to: work_email,
       subject: "Gooclaim — your walkthrough request",
-      html: userHtml(name),
-      text: userText(name),
+      html: userHtml(name, hospital),
+      text: userText(name, hospital),
       replyTo: REPLY_TO,
     }),
+    // A notice for the team, not the record: no webhook set = no Slack, nothing else changes.
+    SLACK_WEBHOOK_URL ? postToSlack(SLACK_WEBHOOK_URL, leadMessage(payload, new Date())) : Promise.resolve({ ok: true }),
   ]);
 
   if (!notify.ok) console.error("[waitlist] notify email failed:", notify.error);
   if (!confirm.ok) console.error("[waitlist] confirm email failed:", confirm.error);
+  if (!slack.ok) console.error("[waitlist] slack notice failed:", "error" in slack ? slack.error : "");
 
   if (!sheets.ok && !notify.ok) {
     send(res, 502, { ok: false, error: "downstream_failure" });

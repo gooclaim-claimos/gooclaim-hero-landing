@@ -76,6 +76,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.gooclaim.com/hospitals/connect</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.gooclaim.com/solutions/health</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

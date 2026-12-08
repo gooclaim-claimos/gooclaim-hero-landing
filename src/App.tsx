@@ -17,6 +17,7 @@ import Module from "./pages/Module";
 import Platform from "./pages/Platform";
 import Orion from "./pages/Orion";
 import Security from "./pages/Security";
+import HospitalConnect from "./pages/HospitalConnect";
 import WaitlistModal from "./components/WaitlistModal";
 import ErrorBoundary from "./site/ErrorBoundary";
 import { ThemeProvider } from "./theme/ThemeProvider";
@@ -62,6 +63,7 @@ function AppRoutes() {
         <Route path="/platform/:slug" element={<Module />} />
         <Route path="/orion" element={<Orion />} />
         <Route path="/security" element={<Security />} />
+        <Route path="/hospitals/connect" element={<HospitalConnect />} />
       </Routes>
       </ErrorBoundary>
       <WaitlistModal />

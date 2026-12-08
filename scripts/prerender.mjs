@@ -24,6 +24,7 @@ const ROUTES = [
   "/solutions/tpas",
   "/solutions/insurers",
   "/solutions/hospitals",
+  "/hospitals/connect",
   "/solutions/health",
   "/platform/channel-gateway",
   "/platform/workflow-engine",

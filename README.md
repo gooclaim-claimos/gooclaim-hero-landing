@@ -97,7 +97,7 @@ src/
   lib/                 seo, structured data (JSON-LD), lenis, gsap, motion, waitlist events
   entry-server.tsx     SSR entry used at build time
 public/
-  sitemap.xml          19 URLs (keep in step with the prerender list)
+  sitemap.xml          23 URLs (keep in step with the prerender list)
   robots.txt
   og-*-v2.png          share images (1200×630): home, india, portal, console
   logo-gooclaim.{svg,png}
@@ -105,7 +105,8 @@ public/
 scripts/
   prerender.mjs        renders every route into dist/<route>/index.html
   og-images.mjs        draws the share images (HTML → PNG, playwright-core)
-vercel.json            redirects for removed pages
+vercel.json            redirects for removed pages, and the short QR-code links (/q/…)
+scripts/leads-sheet.gs the leads sheet's Apps Script (runs in Google, kept here as the record)
 ```
 
 ## Waitlist environment variables
@@ -123,6 +124,29 @@ here; never commit values.
 | `REPLY_TO` | Reply-to on the welcome email |
 | `SITE_URL` | Optional; defaults to `https://www.gooclaim.com` |
 | `LOGO_URL` | Optional; defaults to the site logo |
+| `SLACK_WEBHOOK_URL` | Optional; Slack incoming webhook for the leads channel. Every request and every booking is posted there |
+| `CAL_WEBHOOK_SECRET` | Signing secret of the Cal.com webhook that calls `/api/cal-booking` |
+
+## The hospital lead form
+
+`/hospitals/connect` is where a hospital lands from the QR code on our printed material: two short
+steps (who you are, then the hospital) and a thank-you that offers a time. No site navigation.
+
+- **Short QR links** (`vercel.json`, 302 so the target can change after printing):
+  `/q/hop` = the hospital event one-pager, `/q/hb` = the hospital brochure. Each adds its own
+  `utm_*` tags, which are saved with the lead as its source.
+- **What it sends** to `/api/waitlist`: name, work email, mobile, hospital (as `company`), city, role,
+  cashless claims a month, `segment: "hospital"`, and the consent (`consent`, `consent_version`;
+  the server adds `consent_at`). For a hospital lead the server refuses a request without a valid
+  Indian mobile number, a city or the consent.
+- **Where a lead goes:** a row in the leads sheet (the record), an email to `NOTIFY_EMAIL`, a reply to
+  the hospital with the booking link, and a message in Slack when `SLACK_WEBHOOK_URL` is set.
+  Slack is a notice, not the record: a Slack failure never fails the request.
+- **The sheet** must run `scripts/leads-sheet.gs` to keep the new fields: it writes each value under
+  its column by header and adds a column for a field that has none. Steps are at the top of the file.
+- **Bookings in Slack:** in Cal.com add a webhook (Settings → Developer → Webhooks) with the URL
+  `https://www.gooclaim.com/api/cal-booking`, the triggers Booking created, Booking rescheduled and
+  Booking cancelled, and a secret; put the same secret in `CAL_WEBHOOK_SECRET`.
 
 ## Content rules
 
