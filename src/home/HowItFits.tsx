@@ -7,10 +7,10 @@ import { mono, t } from "./theme";
 
 /**
  * 02 · How it fits — Gooclaim OS as the layer it is, shown by following one
- * question through it: a member asks on WhatsApp, the OS checks consent and
- * identity first, reads the claim from the tenant's own system (read-only),
- * seals every step in the ledger, hands the team its next safe step through
- * Orion, and sends the answer back — checked before it goes. Sample data.
+ * question through it, one step per layer: a member asks on WhatsApp, the OS
+ * checks consent and identity first, reads the claim from the tenant's own
+ * system (read-only), then seals every step and hands the team its next safe
+ * step through Orion. The answer then goes back up, checked. Sample data.
  */
 const tag: CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, minHeight: 28, padding: "0 10px", borderRadius: 999, fontFamily: mono, fontSize: 10.5, letterSpacing: ".06em", background: t.brandSoft, color: t.brand, transition: "background .4s, color .4s" };
 const doneTag: CSSProperties = { ...tag, background: t.greenSoft, color: t.green };
@@ -104,7 +104,7 @@ const LAYERS: Layer[] = [
     tint: t.osGreen,
     body: ({ seen }) => (
       <div style={{ display: "grid", gap: 6 }}>
-        {seen("seal") ? (
+        {seen("ledger") ? (
           LEDGER.map((l, i) => (
             <div key={l.ev} className="gc-xl-in" style={{ display: "flex", justifyContent: "space-between", gap: 10, fontFamily: mono, fontSize: 11.5, color: t.text2, animationDelay: `${i * 180}ms` }}>
               <span>{l.ev}</span>
@@ -114,7 +114,7 @@ const LAYERS: Layer[] = [
         ) : (
           <span style={small}>APPEND-ONLY LEDGER</span>
         )}
-        {seen("team") && (
+        {seen("ledger") && (
           <div className="gc-xl-in" style={{ ...row, marginTop: 6 }}>
             <Mark src={GOOCLAIM} size={18} />
             <span style={doneTag}>ORION · NEXT SAFE STEP</span>
@@ -170,45 +170,21 @@ const STEPS: Step[] = [
     ),
   },
   {
-    key: "seal",
+    key: "ledger",
     layer: 3,
-    title: "Every step is sealed in the ledger",
-    detail: (
-      <div style={{ ...card, display: "grid", gap: 6, fontFamily: mono, fontSize: 12 }}>
-        {LEDGER.map((l) => (
-          <span key={l.ev} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-            <span>{l.ev}</span>
-            <span style={{ color: t.text3 }}>{l.hash}</span>
-          </span>
-        ))}
-        <span style={{ color: t.amber, fontSize: 11 }}>Append-only · chained with SHA-256</span>
-      </div>
-    ),
-  },
-  {
-    key: "team",
-    layer: 3,
-    title: "Your team gets the next safe step",
-    detail: (
-      <div style={{ ...card, display: "grid", gap: 6 }}>
-        <span style={small}>ORION · AI CLAIMS COWORKER</span>
-        <span>Remind the hospital for the discharge summary — evidence attached.</span>
-        <span style={{ fontSize: 12.5, color: t.green, fontWeight: 500 }}>A person says yes.</span>
-      </div>
-    ),
-  },
-  {
-    key: "reply",
-    layer: 0,
-    title: "The answer goes back — checked before it is sent",
+    title: "Sealed on record — and your team gets the next step",
     detail: (
       <div style={{ ...card, display: "grid", gap: 8 }}>
-        <span>
-          Claim {SAMPLE_CLAIM.number} (insurer’s records): <b style={{ fontWeight: 600 }}>Documents pending.</b> We still need the discharge summary.
-        </span>
-        <span style={row}>
-          <span style={doneTag}>CHECKED BEFORE SENT</span>
-          <span style={tag}>SOURCE &amp; DATE</span>
+        <div style={{ display: "grid", gap: 4, fontFamily: mono, fontSize: 12 }}>
+          {LEDGER.map((l) => (
+            <span key={l.ev} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+              <span>{l.ev}</span>
+              <span style={{ color: t.text3 }}>{l.hash}</span>
+            </span>
+          ))}
+        </div>
+        <span style={{ fontSize: 13, color: t.text2 }}>
+          <b style={{ fontWeight: 600, color: t.text }}>Orion:</b> remind the hospital for the discharge summary. <span style={{ color: t.green, fontWeight: 500 }}>A person says yes.</span>
         </span>
       </div>
     ),
@@ -222,8 +198,8 @@ export default function HowItFits() {
       <h2 style={{ ...h2, maxWidth: 900 }}>
         One layer between your channels and your claim system. <span style={{ color: t.text3 }}>Nothing replaced.</span>
       </h2>
-      <p style={{ margin: "20px 0 40px", fontSize: 18, color: t.text2, maxWidth: 660 }}>Follow one question through it — from a member’s message to the checked answer, every step on record.</p>
-      <ExplodedLayers layers={LAYERS} steps={STEPS} plane={{ bg: t.surface2, border: t.border, shadow: t.floatShadow, text: t.text, text2: t.text2, text3: t.text3, packet: t.brand, done: t.done }} />
+      <p style={{ margin: "20px 0 40px", fontSize: 18, color: t.text2, maxWidth: 660 }}>Watch one question go through it — from a member’s message to the checked answer, every step on record.</p>
+      <ExplodedLayers layers={LAYERS} steps={STEPS} returnKey="reply" plane={{ bg: t.surface2, border: t.border, shadow: t.floatShadow, text: t.text, text2: t.text2, text3: t.text3, packet: t.brand, done: t.done }} />
     </section>
   );
 }
