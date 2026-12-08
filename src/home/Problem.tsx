@@ -1,12 +1,6 @@
 import { Link } from "react-router-dom";
+import ProblemCompare from "./ProblemCompare";
 import { mono, t } from "./theme";
-
-const PARTIES = [
-  { who: "HOSPITAL", quote: "We sent the bill.", holds: "The documents and the bill" },
-  { who: "TPA", quote: "The insurer decides.", holds: "The claim record and the workflow" },
-  { who: "INSURER", quote: "The TPA holds the data.", holds: "The decision and the money" },
-  { who: "MEMBER", quote: "Nobody tells me anything.", holds: "Nothing but the wait", hot: true },
-];
 
 export const eyebrow = { fontFamily: mono, fontSize: 12, letterSpacing: ".08em", color: t.text3 } as const;
 export const h2 = { margin: "16px 0 0", fontSize: "clamp(34px, 4.4vw, 56px)", lineHeight: 1.06, fontWeight: 500, letterSpacing: "-0.035em" } as const;
@@ -37,15 +31,7 @@ export default function Problem() {
         A claim is decided by a system. <span style={{ color: t.text3 }}>It’s moved by people — and there aren’t enough of them.</span>
       </h2>
       <p style={{ margin: "20px 0 0", fontSize: 18, color: t.text2, maxWidth: 640 }}>The decision is rarely the problem. Claims stop between the steps — waiting on a document, a reply or a person — while the clock the law sets keeps running.</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16, marginTop: 48 }}>
-        {PARTIES.map((p) => (
-          <div key={p.who} style={{ padding: 30, borderRadius: 26, border: `1px solid ${p.hot ? t.hotBorder : t.border}`, background: p.hot ? t.hotBg : t.surface, boxShadow: t.softShadow }}>
-            <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".08em", color: p.hot ? t.red : t.text3 }}>{p.who}</div>
-            <div style={{ fontSize: 24, fontWeight: 500, letterSpacing: "-0.02em", marginTop: 10 }}>“{p.quote}”</div>
-            <div style={{ fontSize: 14, color: t.text2, marginTop: 8 }}>Holds: {p.holds}</div>
-          </div>
-        ))}
-      </div>
+      <ProblemCompare />
       <div style={{ position: "relative", overflow: "hidden", marginTop: 16, padding: "32px 36px", borderRadius: 26, background: "#0B0F19", color: "#F5F5F4", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
         <div aria-hidden="true" style={{ position: "absolute", width: 420, height: 420, left: -140, top: -220, borderRadius: 999, background: "radial-gradient(circle, rgba(59,130,246,.5) 0%, rgba(59,130,246,0) 65%)", animation: "gcDrift 14s ease-in-out infinite" }} />
         <div aria-hidden="true" style={{ position: "absolute", width: 380, height: 380, right: -120, bottom: -220, borderRadius: 999, background: "radial-gradient(circle, rgba(34,211,238,.35) 0%, rgba(34,211,238,0) 65%)" }} />

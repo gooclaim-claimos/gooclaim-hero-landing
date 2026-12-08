@@ -79,6 +79,8 @@ export const t = theme.t;
 
 export const homeCss =
   theme.css +
+  // Early-access bar + header above the hero; the hero fills the rest of the screen.
+  `.gc-home{--gc-chrome:108px}[data-ann="off"] .gc-home{--gc-chrome:66px}` +
   `.gc-home a{color:inherit;text-decoration:none}` +
   `.gc-home a:hover{opacity:.75}` +
   `.gc-home button{font:inherit;cursor:pointer}` +
