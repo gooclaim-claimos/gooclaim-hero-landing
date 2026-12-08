@@ -61,6 +61,17 @@ function norm(s) {
   return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+/**
+ * A value as the sheet should show it. Text that starts with = + - or @ would
+ * be read as a formula ("+91 98450 12345" shows #ERROR!, and a visitor could
+ * type a formula into the form), so it is written as plain text.
+ */
+function asText(value) {
+  if (value === undefined || value === null) return "";
+  if (typeof value === "string" && /^[=+\-@]/.test(value)) return "'" + value;
+  return value;
+}
+
 function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -102,7 +113,7 @@ function doPost(e) {
         const key = pair[0];
         let value = key === "submitted_at" ? new Date() : data[key];
         if ((value === undefined || value === null || value === "") && DEFAULTS[key]) value = DEFAULTS[key];
-        row[at[key] - 1] = value === undefined || value === null ? "" : value;
+        row[at[key] - 1] = asText(value);
       });
       sheet.appendRow(row);
     } finally {
