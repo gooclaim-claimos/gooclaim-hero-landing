@@ -19,6 +19,7 @@ import Orion from "./pages/Orion";
 import Security from "./pages/Security";
 import HospitalConnect from "./pages/HospitalConnect";
 import WaitlistModal from "./components/WaitlistModal";
+import ErrorBoundary from "./site/ErrorBoundary";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { useReveal } from "./site/useReveal";
 
@@ -45,6 +46,7 @@ function AppRoutes() {
   return (
     <ThemeProvider>
       <ScrollToTop />
+      <ErrorBoundary>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/in" element={<India />} />
@@ -63,6 +65,7 @@ function AppRoutes() {
         <Route path="/security" element={<Security />} />
         <Route path="/hospitals/connect" element={<HospitalConnect />} />
       </Routes>
+      </ErrorBoundary>
       <WaitlistModal />
       <Analytics />
       <SpeedInsights />

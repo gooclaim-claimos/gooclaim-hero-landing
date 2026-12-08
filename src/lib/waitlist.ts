@@ -1,3 +1,5 @@
+import { track } from "./track";
+
 export const WAITLIST_OPEN_EVENT = "gooclaim:waitlist:open";
 
 export interface WaitlistOpenDetail {
@@ -12,6 +14,8 @@ export function openWaitlist(
   opts: Omit<WaitlistOpenDetail, "source"> = {},
 ): void {
   if (typeof window === "undefined") return;
+  // Every "Book a walkthrough" button on the site comes through here.
+  track({ name: "walkthrough_opened", source });
   window.dispatchEvent(
     new CustomEvent<WaitlistOpenDetail>(WAITLIST_OPEN_EVENT, {
       detail: { source, ...opts },

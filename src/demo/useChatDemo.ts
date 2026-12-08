@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { chatLines, type ChatLang } from "./chatScript";
 import { tryIntent } from "./intents";
 import { hasDevanagari } from "./speech";
+import { track } from "@/lib/track";
 
 export type UiLang = "en" | "hi";
 
@@ -59,6 +60,7 @@ export function useChatDemo(lang: UiLang, setLang: (l: UiLang) => void, log: Log
     const it = tryIntent(msg);
     log("message.received", "Messaging · registered number", "#64748B");
     if (step === "start") {
+      track({ name: "chat_started" });
       setStep("consent");
       log("consent.requested", "No claim detail shared before consent", "#F59E0B");
       return osReply(T.consent, "CONSENT FIRST · APPROVED TEMPLATE", l);

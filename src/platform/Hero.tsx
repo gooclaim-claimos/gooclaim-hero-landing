@@ -46,7 +46,7 @@ export function PlatformHero() {
 export function Connectors() {
   const [allShown, setAllShown] = useState(false);
   return (
-    <section style={{ borderTop: `1px solid ${t.border}`, borderBottom: `1px solid ${t.border}`, background: t.surface2 }}>
+    <section id="connectors" style={{ borderTop: `1px solid ${t.border}`, borderBottom: `1px solid ${t.border}`, background: t.surface2 }}>
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "56px 24px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, flexWrap: "wrap" }}>
           <h2 style={{ margin: 0, fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 600, letterSpacing: "-0.035em", maxWidth: 620 }}>

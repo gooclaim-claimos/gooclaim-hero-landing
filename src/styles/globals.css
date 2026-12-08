@@ -474,3 +474,25 @@ main {
     transform: none;
   }
 }
+
+/* Skip link: off screen until a keyboard user tabs to it, then the first thing they see. */
+.gc-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0c0a09;
+  color: #fafaf9 !important;
+  font: 500 14px/1.2 Inter, system-ui, sans-serif;
+  text-decoration: none;
+}
+.gc-skip:focus {
+  top: 12px;
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
