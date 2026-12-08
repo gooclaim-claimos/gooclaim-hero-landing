@@ -98,18 +98,16 @@ function Plane({ layer, i, n, p, plane, state, above }: { layer: Layer; i: numbe
   );
 }
 
-/** The travelling request: a glowing dot that always faces the viewer, plus the beam it runs along. */
+/** The travelling request: a glowing dot that always faces the viewer. */
 function Trace({ p, steps, n, colour }: { p: MotionValue<number>; steps: Step[]; n: number; colour: string }) {
   const at = steps.map((_, k) => centreOf(k, steps.length));
   const zs = steps.map((s) => layerZ(s.layer, n));
   const z = useTransform(p, [TRACE_START, ...at], [layerZ(0, n), ...zs]);
   const shown = useTransform(p, [OPEN_END, TRACE_START], [0, 1]);
-  const beam = useTransform(p, [0.02, OPEN_END], [(n - 1) * 14, layerZ(0, n)]);
   // Undo the stage's tilt so the dot is a round dot, not an ellipse.
   const transform = useMotionTemplate`translate(-50%, -50%) translateZ(${z}px) translateZ(40px) rotateZ(38deg) rotateX(-56deg)`;
   return (
     <>
-      <motion.div aria-hidden="true" style={{ position: "absolute", left: "50%", top: "50%", width: 2, marginLeft: -1, height: beam, transformOrigin: "top center", transform: "rotateX(90deg)", background: `linear-gradient(to bottom, color-mix(in srgb, ${colour} 55%, transparent), color-mix(in srgb, ${colour} 10%, transparent))`, opacity: shown }} />
       <motion.div aria-hidden="true" style={{ position: "absolute", left: "50%", top: "50%", transform, opacity: shown }}>
         <span className="gc-packet" style={{ display: "block", width: 22, height: 22, borderRadius: 99, background: `radial-gradient(circle at 35% 35%, #fff, ${colour} 60%)`, ["--gc-pk" as string]: colour, ["--gc-pk-halo" as string]: `color-mix(in srgb, ${colour} 22%, transparent)` }} />
       </motion.div>
