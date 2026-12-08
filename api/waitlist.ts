@@ -336,13 +336,25 @@ async function sendEmail(args: {
   }
 }
 
+/**
+ * A lead as the Sheet must receive it: text that starts with = + - or @ is
+ * read by Google Sheets as a formula ("+91 98450 12345" shows #ERROR!, and a
+ * visitor could type a formula into the form), so it gets a leading
+ * apostrophe and is shown as plain text. Emails and Slack keep the original.
+ */
+function forSheet(p: Lead): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(p)) out[k] = typeof v === "string" && /^[=+\-@]/.test(v) ? `'${v}` : v;
+  return out;
+}
+
 async function writeToSheets(webhookUrl: string, secret: string, p: Lead): Promise<{ ok: boolean; error?: string }> {
   try {
     const r = await fetch(webhookUrl, {
       method: "POST",
       redirect: "follow",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ secret, ...p }),
+      body: JSON.stringify({ secret, ...forSheet(p) }),
     });
     if (!r.ok) {
       const text = await r.text().catch(() => "");
