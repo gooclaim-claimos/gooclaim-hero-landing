@@ -4,7 +4,7 @@ import OrbitRings, { type Ring } from "@/effects/OrbitRings";
 import ConnectorIcon from "@/site/ConnectorIcon";
 import { eyebrow, h2 } from "./Problem";
 import { GOOCLAIM, ICON, Icon } from "./osParts";
-import { mono, t } from "./theme";
+import { t } from "./theme";
 
 /**
  * 03 · Connects — the tools a tenant already runs, on two rings around
@@ -36,16 +36,28 @@ const RINGS: Ring[] = [
 
 const SUMMARY = `Gooclaim OS at the centre of three rings: member channels (WhatsApp, Gmail, Outlook, voice calls), knowledge sources (${KNOWLEDGE.map((c) => c.name).join(", ")}) and work tools (${WORK.map((c) => c.name).join(", ")}).`;
 
+/**
+ * The centre: the Gooclaim shield on its own — no box, no label — with a thin
+ * ring around it that a band of light travels along, and a soft glow behind.
+ */
+const centreCss =
+  `@keyframes gcHaloTurn{to{transform:rotate(360deg)}}` +
+  `.gc-halo-run{animation:gcHaloTurn 7s linear infinite}` +
+  `@keyframes gcHaloBreathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}` +
+  `.gc-halo-glow{animation:gcHaloBreathe 5s cubic-bezier(.45,0,.55,1) infinite}` +
+  `@media (prefers-reduced-motion:reduce){.gc-halo-run,.gc-halo-glow{animation:none}}`;
+
+// A ring 2px thick: everything inside the circle is cut away.
+const ringMask = "radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px))";
+
 function Centre() {
   return (
-    <div style={{ position: "relative", width: "clamp(64px, 18.7cqw, 112px)", aspectRatio: "1 / 1" }}>
-      <span aria-hidden="true" style={{ position: "absolute", inset: "-50%", borderRadius: 999, background: t.osAura, filter: "blur(40px)", opacity: t.osAuraOp }} />
-      <div style={{ position: "relative", width: "100%", height: "100%", padding: 1.5, borderRadius: "28%", background: t.osGrad, boxShadow: t.osCoreShadow }}>
-        <div style={{ width: "100%", height: "100%", borderRadius: "27%", background: t.surface, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "6%" }}>
-          <img src={GOOCLAIM} alt="" width={44} height={44} style={{ width: "40%", height: "auto" }} />
-          <span style={{ fontFamily: mono, fontSize: "clamp(7px, 1.6cqw, 9.5px)", letterSpacing: ".14em", color: t.text2 }}>CLAIM OS</span>
-        </div>
-      </div>
+    <div style={{ position: "relative", width: "clamp(88px, 24cqw, 150px)", aspectRatio: "1 / 1" }}>
+      <style>{centreCss}</style>
+      <span aria-hidden="true" className="gc-halo-glow" style={{ position: "absolute", inset: "-35%", borderRadius: 999, background: t.osAura, filter: "blur(36px)", opacity: t.osAuraOp }} />
+      <span aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: 999, border: `1px solid ${t.osWire}` }} />
+      <span aria-hidden="true" className="gc-halo-run" style={{ position: "absolute", inset: 0, borderRadius: 999, background: `conic-gradient(from 0deg, transparent 0deg, transparent 200deg, ${t.brand} 300deg, ${t.osCyan} 352deg, transparent 360deg)`, WebkitMask: ringMask, mask: ringMask, filter: `drop-shadow(0 0 8px ${t.brand}) drop-shadow(0 0 2px ${t.osCyan})` }} />
+      <img src={GOOCLAIM} alt="Gooclaim" width={72} height={72} style={{ position: "absolute", left: "50%", top: "50%", width: "48%", height: "auto", transform: "translate(-50%, -50%)", filter: `drop-shadow(0 8px 24px ${t.osHalo})` }} />
     </div>
   );
 }

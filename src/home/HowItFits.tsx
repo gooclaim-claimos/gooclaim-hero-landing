@@ -33,8 +33,8 @@ const LAYERS: Layer[] = [
     tint: t.osCyan,
     body: (
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <span style={{ flex: "none", width: 52, height: 52, borderRadius: 16, background: t.surface, border: `1px solid ${t.border}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Mark src={GOOCLAIM} size={30} />
+        <span style={{ flex: "none", display: "flex", filter: `drop-shadow(0 6px 16px ${t.osHalo})` }}>
+          <Mark src={GOOCLAIM} size={40} />
         </span>
         <div style={row}>
           <span style={tag}>CONSENT FIRST</span>
