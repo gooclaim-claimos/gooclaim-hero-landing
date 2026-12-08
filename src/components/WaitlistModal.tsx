@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { track } from "@/lib/track";
 import { VOLUME_OPTIONS, WAITLIST_OPEN_EVENT, type WaitlistOpenDetail, sourceWithUtm } from "@/lib/waitlist";
 import { ThemeStyle } from "@/theme/ThemeProvider";
 import { css, mono, t } from "@/legacy/tokens";
@@ -181,6 +182,7 @@ export default function WaitlistModal() {
         return;
       }
       setState({ phase: "success" });
+      track({ name: "walkthrough_requested", source });
     } catch {
       setState({
         phase: "error",

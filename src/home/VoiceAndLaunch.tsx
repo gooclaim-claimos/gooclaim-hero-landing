@@ -1,5 +1,7 @@
 import { type CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import LazyParticleLogo from "@/effects/LazyParticleLogo";
+import Magnetic from "@/effects/Magnetic";
 import { openWaitlist } from "@/lib/waitlist";
 import { eyebrow, h2 } from "./Problem";
 import { mono, t } from "./theme";
@@ -20,7 +22,7 @@ export function Voice() {
     <section id="voice" style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(60px, 8.33vw, 120px) 24px 40px" }}>
       <div style={{ borderRadius: 32, padding: "clamp(28px, 5vw, 64px)", background: t.panelVoice, display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
         <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-          <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".08em", color: t.violet }}>04 · VOICE CALLS · EARLY ACCESS</div>
+          <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".08em", color: t.violet }}>06 · VOICE CALLS · EARLY ACCESS</div>
           <h2 style={{ margin: "16px 0 0", fontSize: "clamp(32px, 3.8vw, 48px)", lineHeight: 1.08, fontWeight: 500, letterSpacing: "-0.035em" }}>A voice agent that knows the claim.</h2>
           <p style={{ margin: "16px 0 0", fontSize: 17, color: t.text2 }}>The agent confirms who is calling, reads the claim from your system and answers in the caller's language — even when they switch mid-call.</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 22 }}>
@@ -57,7 +59,7 @@ export function Voice() {
 export function GoingLive() {
   return (
     <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(60px, 8.33vw, 120px) 24px 40px" }}>
-      <div style={eyebrow}>05 · GOING LIVE</div>
+      <div style={eyebrow}>07 · GOING LIVE</div>
       <h2 style={{ ...h2, maxWidth: 820 }}>
         From first call to first member reply. <span style={{ color: t.text3 }}>Four steps.</span>
       </h2>
@@ -86,11 +88,18 @@ export function Walkthrough() {
         <div aria-hidden="true" style={glow({ width: 480, height: 480, right: -140, bottom: -260, background: "radial-gradient(circle, rgba(34,211,238,.42), rgba(34,211,238,0) 65%)", animation: "gcDrift 20s ease-in-out infinite reverse" })} />
         <div aria-hidden="true" style={glow({ width: 360, height: 360, left: "42%", top: "40%", background: "radial-gradient(circle, rgba(167,139,250,.30), rgba(167,139,250,0) 65%)" })} />
         <div style={{ position: "relative" }}>
+          <div style={{ marginTop: "clamp(-56px, -4vw, -24px)", marginBottom: 8 }}>
+            <LazyParticleLogo size={200} />
+          </div>
           <h2 style={{ margin: 0, fontSize: "clamp(34px, 4.6vw, 60px)", lineHeight: 1.05, fontWeight: 500, letterSpacing: "-0.035em" }}>Start with a walkthrough.</h2>
           <p style={{ margin: "16px auto 0", fontSize: 18, color: "#D6D3D1", maxWidth: 540 }}>20 minutes. Your workflow first, on a sample claims system. No slides.</p>
           <div className="gc-cta-row" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 32 }}>
-            <button type="button" onClick={() => openWaitlist("home-walkthrough")} style={{ padding: "14px 26px", borderRadius: 999, border: "none", background: "#FAFAF9", color: "#0C0A09", fontWeight: 500 }}>Book a walkthrough</button>
-            <Link to="/call" style={{ padding: "14px 26px", borderRadius: 999, border: "1px solid rgba(250,250,249,.35)", fontWeight: 500 }}>Try a 30-second call</Link>
+            <Magnetic>
+              <button type="button" onClick={() => openWaitlist("home-walkthrough")} style={{ padding: "14px 26px", borderRadius: 999, border: "none", background: "#FAFAF9", color: "#0C0A09", fontWeight: 500 }}>Book a walkthrough</button>
+            </Magnetic>
+            <Magnetic>
+              <Link to="/call" style={{ padding: "14px 26px", borderRadius: 999, border: "1px solid rgba(250,250,249,.35)", fontWeight: 500 }}>Try a 30-second call</Link>
+            </Magnetic>
           </div>
         </div>
       </div>

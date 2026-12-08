@@ -201,6 +201,91 @@
   }
 }
 
+/* The hospital lead form (src/connect): +91 phone field, ink-filled choice, consent box, primary pill. */
+@layer components {
+  .hl-phone {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--lg-border);
+    background: var(--lg-surface2);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .hl-phone:hover {
+    border-color: var(--lg-borderStrong);
+  }
+  .hl-phone:focus-within {
+    border-color: var(--lg-brand);
+    box-shadow: 0 0 0 4px var(--lg-brandSoft);
+  }
+  .hl-phone[data-invalid="true"] {
+    border-color: var(--lg-red);
+  }
+  .hl-phone-pre {
+    padding: 0 12px 0 14px;
+    border-right: 1px solid var(--lg-border);
+    color: var(--lg-text2);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .hl-phone input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 14px 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--lg-text);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+  }
+  .hl-phone input::placeholder {
+    color: var(--lg-text3);
+  }
+  input:checked + .lg-chip.hl-chip {
+    border-color: var(--lg-btnBg);
+    background: var(--lg-btnBg);
+    color: var(--lg-btnText);
+  }
+  .hl-check {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--lg-btnBg);
+    cursor: pointer;
+  }
+  .hl-primary {
+    display: inline-flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--lg-btnBg);
+    color: var(--lg-btnText);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(12, 10, 9, 0.16);
+    transition: opacity 0.2s;
+  }
+  .hl-primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .hl-primary:focus-visible {
+    outline: 2px solid var(--lg-brand);
+    outline-offset: 3px;
+  }
+}
+
 
 /* One-colour connector marks on a tile for the theme they vanish in (src/site/ConnectorIcon.tsx).
    Outside @layer: the class name is built at runtime, so Tailwind would purge it. */
@@ -388,4 +473,26 @@ main {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Skip link: off screen until a keyboard user tabs to it, then the first thing they see. */
+.gc-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0c0a09;
+  color: #fafaf9 !important;
+  font: 500 14px/1.2 Inter, system-ui, sans-serif;
+  text-decoration: none;
+}
+.gc-skip:focus {
+  top: 12px;
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
 }

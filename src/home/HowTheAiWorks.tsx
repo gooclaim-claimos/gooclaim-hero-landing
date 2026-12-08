@@ -2,7 +2,7 @@ import { eyebrow, h2 } from "./Problem";
 import { t } from "./theme";
 
 /**
- * 03 · How the AI works — an overview for buyers, never the internals
+ * 05 · How the AI works — an overview for buyers, never the internals
  * (founder 2026-11-16: "internal cheeze nahi batana, bus overview"). Each line
  * is true in code: answers name their record and date, messages are checked
  * before they are sent and a call speaks only from the caller's claim, the OS
@@ -42,7 +42,7 @@ const POINTS: { title: string; body: string; icon: string; color: string; soft: 
 export default function HowTheAiWorks() {
   return (
     <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px, 6.67vw, 96px) 24px 40px" }}>
-      <div style={eyebrow}>03 · HOW THE AI WORKS</div>
+      <div style={eyebrow}>05 · HOW THE AI WORKS</div>
       <h2 style={{ ...h2, maxWidth: 880 }}>
         Trustworthy before it is clever. <span style={{ color: t.text3 }}>And it never decides a claim.</span>
       </h2>

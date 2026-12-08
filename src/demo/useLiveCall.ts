@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { hasDevanagari, type CallLang } from "./speech";
+import { track } from "@/lib/track";
 
 /**
  * A real call with the Gooclaim voice agent from the website — the same
@@ -139,6 +140,7 @@ export function useLiveCall() {
             setNow(t);
             setPhase("live");
             log("call.started", "Test member · sample data · recorded as a test");
+            track({ name: "call_started", language: lang });
           },
           onDisconnect: (d) => {
             session.current = null;

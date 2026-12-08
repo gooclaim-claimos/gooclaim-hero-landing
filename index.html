@@ -35,10 +35,13 @@
           t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         document.documentElement.dataset.theme = t;
+        // A closed early-access bar stays closed (see site/AnnouncementBar.tsx).
+        try { if (localStorage.getItem("gooclaim-ann:voice-early-access") === "1") document.documentElement.dataset.ann = "off"; } catch (e) {}
       })();
     </script>
 
     <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="https://assets.gooclaim.com/gooclaim/brand/logo-v3.png" />
     <link rel="apple-touch-icon" href="https://assets.gooclaim.com/gooclaim/brand/logo-v3.png" />
 
