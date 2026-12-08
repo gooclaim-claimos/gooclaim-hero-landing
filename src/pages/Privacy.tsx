@@ -4,7 +4,7 @@ import { SEO_PRIVACY } from "@/lib/seo";
 
 export default function Privacy() {
   return (
-    <LegalLayout eyebrow="Legal · Privacy" title="Privacy Notice" updated="30 Oct 2026">
+    <LegalLayout eyebrow="Legal · Privacy" title="Privacy Notice" updated="8 Dec 2026">
       <SEOHead seo={SEO_PRIVACY} path="/privacy" />
       <p>
         Gooclaim OS is a Claim OS used by insurers and third-party
@@ -273,11 +273,15 @@ export default function Privacy() {
       <p>
         This website shows no advertising and runs no advertising trackers. It
         uses Vercel Web Analytics and Speed Insights to count page views and
-        measure page speed in aggregate; they do not use cookies to identify
-        you. To suggest the page for your country, the home page reads only
+        measure page speed in aggregate, and to count, in aggregate, how often
+        the walkthrough form is opened and sent and a test call or test chat
+        is started. These counts carry only which button was used or the call
+        language — never your name, email, phone or anything you type — and
+        they do not use cookies to identify you. To suggest the page for your country, the home page reads only
         your country from your connection; we do not read or keep your IP
         address, and we do not store your country. If you close that
-        suggestion, your browser remembers it so it does not appear again.
+        suggestion, or the early-access announcement, your browser remembers
+        it so it does not appear again.
         The Gooclaim OS platform signs users in with short-lived tokens.
       </p>
 
