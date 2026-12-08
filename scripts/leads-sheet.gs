@@ -9,9 +9,13 @@
  * no column yet gets one, added at the end — the hospital form's mobile, city
  * and consent fields arrive that way the first time.
  *
+ * It writes to the tab named "Waitlist" (the first tab if there is none), and
+ * marks every new lead "New" in the Status column, as the first script did.
+ *
  * Set up (once):
  * 1. Project Settings → Script properties → add SHARED_SECRET with the same
- *    value as SHEETS_SHARED_SECRET in Vercel.
+ *    value as SHEETS_SHARED_SECRET in Vercel (the value the old script kept in
+ *    its code — never write it in this file).
  * 2. Deploy → Manage deployments → edit the existing web app → Version: New
  *    version → Deploy. Editing the existing deployment keeps the same URL, so
  *    nothing changes in Vercel.
@@ -32,14 +36,24 @@ const FIELDS = [
   ["consent_version", "Consent text"],
   ["consent_at", "Consent at"],
   ["source", "Source"],
+  ["status", "Status"],
 ];
+
+/** What a field holds when the website sends nothing for it. */
+const DEFAULTS = { status: "New", source: "hero-landing" };
+
+const TAB = "Waitlist";
 
 /** Other headers an older sheet may already use for the same field. */
 const ALIASES = {
-  submitted_at: ["timestamp", "date", "submitted"],
+  submitted_at: ["timestamp", "date", "submitted", "time"],
+  name: ["name", "fullname"],
+  work_email: ["email", "workemail", "emailid"],
+  role: ["role", "designation", "title"],
   phone: ["mobile", "phone", "mobilenumber"],
   company: ["company", "companyorhospital", "hospital"],
-  monthly_claim_volume: ["claimvolume", "monthlyclaimvolume", "volume"],
+  monthly_claim_volume: ["claimvolume", "monthlyclaimvolume", "volume", "monthlyvolume"],
+  status: ["status", "stage"],
   consent_version: ["consenttext", "consentversion"],
 };
 
@@ -79,13 +93,15 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+      const book = SpreadsheetApp.getActiveSpreadsheet();
+      const sheet = book.getSheetByName(TAB) || book.getSheets()[0];
       const at = columnsFor(sheet);
       const width = Math.max.apply(null, Object.keys(at).map(function (k) { return at[k]; }).concat([sheet.getLastColumn()]));
       const row = new Array(width).fill("");
       FIELDS.forEach(function (pair) {
         const key = pair[0];
-        const value = key === "submitted_at" ? new Date() : data[key];
+        let value = key === "submitted_at" ? new Date() : data[key];
+        if ((value === undefined || value === null || value === "") && DEFAULTS[key]) value = DEFAULTS[key];
         row[at[key] - 1] = value === undefined || value === null ? "" : value;
       });
       sheet.appendRow(row);
