@@ -47,6 +47,8 @@ export const heroCss =
   `.gc-hero{min-height:calc(100svh - var(--gc-chrome,104px))}` +
   `.gc-hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center}` +
   `.gc-hero h1{font-size:clamp(40px,min(4.1vw,8vh),80px)}.gc-hero h1 .gc-line{white-space:nowrap}@media (min-width:1024px){.gc-hero h1 .gc-line{display:inline-block}}` +
+  // Small phones: the first line still fits on one line.
+  `@media (max-width:391px){.gc-hero h1{font-size:10.2vw}}` +
   `@media (max-width:1179px){.gc-hero-floats{display:none}}` +
   `@media (max-width:1023px){.gc-hero{min-height:0}.gc-hero-grid{grid-template-columns:minmax(0,1fr);text-align:center}.gc-hero-copy{align-items:center!important}.gc-hero-row{justify-content:center}.gc-hero-board{justify-content:center}}` +
   `@media (max-height:720px) and (min-width:1024px){.gc-hero-lead{font-size:16px!important;margin-top:16px!important}.gc-hero-ctas{margin-top:22px!important}}`;
@@ -66,7 +68,7 @@ export default function Hero() {
         <div className="gc-hero-copy" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
           <span style={{ ...glassPill, display: "inline-flex", alignItems: "center", gap: 10, minHeight: 36, padding: "0 14px 0 10px", borderRadius: 999, fontSize: 13.5, color: t.text2 }}>
             <img src="/logo-gooclaim.svg" alt="" width={18} height={18} />
-            The Claim OS for TPAs, insurers &amp; hospitals
+            The Claim OS for TPAs, Insurers &amp; Hospitals
           </span>
           <h1 style={{ margin: "22px 0 0", lineHeight: 1.03, fontWeight: 500, letterSpacing: "-0.045em" }}>
             <span className="gc-line">Built for every claim.</span>
@@ -82,7 +84,7 @@ export default function Hero() {
               </button>
             </Magnetic>
             <Magnetic>
-              <Link to="/call" style={{ ...glassPill, display: "inline-flex", alignItems: "center", gap: 12, height: 56, padding: "0 24px 0 12px", borderRadius: 999, color: t.text, fontSize: 17, fontWeight: 500 }}>
+              <Link to="/call" className="gc-btn" style={{ ...glassPill, display: "inline-flex", alignItems: "center", gap: 12, height: 56, padding: "0 24px 0 12px", borderRadius: 999, color: t.text, fontSize: 17, fontWeight: 500 }}>
                 <span style={{ width: 32, height: 32, borderRadius: 999, background: t.osPlay, display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
                     <path d="M7 4l14 8-14 8z" />
@@ -93,7 +95,7 @@ export default function Hero() {
             </Magnetic>
           </div>
           <div className="gc-hero-row" style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 13, color: t.text3}}>
-            <span style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: ".1em" }}>BUILT FOR</span>
+            <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em" }}>BUILT FOR</span>
             {BUILT_FOR.map((s) => (
               <Link key={s.to} to={s.to} style={{ ...glassPill, display: "inline-flex", alignItems: "center", minHeight: 32, padding: "0 12px", borderRadius: 999, color: t.text2, fontWeight: 500 }}>{s.label}</Link>
             ))}

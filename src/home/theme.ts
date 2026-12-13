@@ -1,7 +1,17 @@
 import { makeTheme } from "@/theme/theme";
 
+/**
+ * The colour stops of a glow that fades out on an ease-in-out curve. A plain
+ * two-stop fade drops at one speed and stops dead, which the eye reads as an edge.
+ */
+const EASE: [at: number, strength: number][] = [[0, 100], [0.19, 93], [0.34, 80], [0.47, 64], [0.57, 49], [0.65, 37], [0.73, 26], [0.8, 16], [0.87, 8], [0.94, 2], [1, 0]];
+const fade = (color: string, end: number) => EASE.map(([at, k]) => `color-mix(in srgb, ${color} ${k}%, transparent) ${+(at * end).toFixed(1)}%`).join(", ");
+
+/** A round glow: `color` at the centre, gone at 65%. */
+export const glow = (color: string) => `radial-gradient(circle, ${fade(color, 65)})`;
+
 const wash = (a: string, b: string, base: string) =>
-  `radial-gradient(80% 90% at 12% 15%, ${a} 0%, rgba(0,0,0,0) 60%), radial-gradient(70% 80% at 92% 88%, ${b} 0%, rgba(0,0,0,0) 60%), ${base}`;
+  `radial-gradient(80% 90% at 12% 15%, ${fade(a, 60)}), radial-gradient(70% 80% at 92% 88%, ${fade(b, 60)}), ${base}`;
 
 /** The homepage's own token pairs, as the design tunes them. */
 const theme = makeTheme("home", {
@@ -36,14 +46,19 @@ const theme = makeTheme("home", {
   stageBase: ["#F3F5FA", "#0A0E17"],
   stageLine: ["#E4E8F1", "#1E2533"],
   stageShadow: ["0 1px 2px rgba(12,10,9,.04), 0 40px 120px rgba(30,58,138,.10)", "0 40px 120px rgba(0,0,0,.6)"],
-  meshA: ["radial-gradient(circle, rgba(147,197,253,.70) 0%, rgba(147,197,253,0) 65%)", "radial-gradient(circle, rgba(59,130,246,.42) 0%, rgba(59,130,246,0) 65%)"],
-  meshB: ["radial-gradient(circle, rgba(165,243,252,.70) 0%, rgba(165,243,252,0) 65%)", "radial-gradient(circle, rgba(34,211,238,.26) 0%, rgba(34,211,238,0) 65%)"],
-  meshC: ["radial-gradient(circle, rgba(221,214,254,.70) 0%, rgba(221,214,254,0) 65%)", "radial-gradient(circle, rgba(167,139,250,.24) 0%, rgba(167,139,250,0) 65%)"],
+  meshA: [glow("rgba(147,197,253,.70)"), glow("rgba(59,130,246,.42)")],
+  meshB: [glow("rgba(165,243,252,.70)"), glow("rgba(34,211,238,.26)")],
+  meshC: [glow("rgba(221,214,254,.70)"), glow("rgba(167,139,250,.24)")],
   glass: ["rgba(255,255,255,.55)", "rgba(255,255,255,.05)"],
   glassStrong: ["rgba(255,255,255,.82)", "rgba(15,19,28,.78)"],
   glassLine: ["rgba(12,10,9,.08)", "rgba(255,255,255,.10)"],
   floatShadow: ["0 20px 50px rgba(30,58,138,.12)", "0 20px 50px rgba(0,0,0,.45)"],
   softShadow: ["0 1px 2px rgba(12,10,9,.03), 0 12px 32px rgba(30,58,138,.06)", "none"],
+  // A card on a coloured panel throws a shadow in that panel's colour, not grey.
+  shadowMembers: ["0 24px 60px rgba(67,56,202,.20)", "0 24px 60px rgba(8,8,32,.60)"],
+  shadowOrion: ["0 24px 60px rgba(4,120,87,.20)", "0 24px 60px rgba(2,20,14,.60)"],
+  shadowCompliance: ["0 24px 60px rgba(154,52,18,.18)", "0 24px 60px rgba(26,12,4,.60)"],
+  slabShadow: ["0 24px 50px rgba(30,58,138,.16)", "0 24px 50px rgba(0,0,0,.45)"],
   // Inline `dark ? a : b` values in the design, made tokens.
   done: ["#059669", "#34D399"],
   doneFg: ["#FFFFFF", "#07090F"],
@@ -83,7 +98,11 @@ export const homeCss =
   `.gc-home{--gc-chrome:108px}[data-ann="off"] .gc-home{--gc-chrome:66px}` +
   `.gc-home a{color:inherit;text-decoration:none}` +
   `.gc-home a:hover{opacity:.75}` +
+  // A button's words stay on one line.
+  `.gc-home button,.gc-home .gc-btn{white-space:nowrap}` +
   `.gc-home button{font:inherit;cursor:pointer}` +
+  // Machine text (claim numbers, hashes): digits line up and a zero never reads as an O.
+  `.gc-home .gc-data{font-variant-numeric:tabular-nums slashed-zero}` +
   `@media (max-width:860px){.gc-home .gc-hide-sm{display:none!important}}` +
   // The trust strip is a pill on one line; once it wraps it becomes a rounded card.
   `@media (max-width:860px){.gc-home .gc-trust{border-radius:24px!important;padding:22px!important;gap:16px!important}.gc-home .gc-trust-items{gap:10px 20px!important;font-size:16px!important}}` +

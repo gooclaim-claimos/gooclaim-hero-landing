@@ -11,7 +11,7 @@ import { useId, useState, type CSSProperties, type ReactNode } from "react";
  */
 export const beforeAfterCss =
   `.gc-ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}` +
-  `@media (max-width:480px){.gc-ba-tag{top:10px!important;font-size:9.5px!important;padding:4px 8px!important}.gc-ba-tag-l{left:10px!important}.gc-ba-tag-r{right:10px!important}}` +
+  `@media (max-width:480px){.gc-ba-tag{top:10px!important;letter-spacing:.02em!important;padding:4px 8px!important}.gc-ba-tag-l{left:10px!important}.gc-ba-tag-r{right:10px!important}}` +
   `.gc-ba-range:focus-visible + .gc-ba-handle .gc-ba-knob{outline:3px solid var(--gc-ba-focus,#60A5FA);outline-offset:3px}`;
 
 interface Props {
@@ -22,13 +22,13 @@ interface Props {
   /** Start position, 0–100: how much of the "before" layer shows. */
   start?: number;
   style?: CSSProperties;
-  knob: { bg: string; fg: string; line: string; focus: string };
+  knob: { bg: string; fg: string; line: string; focus: string; shadow: string };
 }
 
 export default function BeforeAfter({ before, after, beforeLabel, afterLabel, start = 50, style, knob }: Props) {
   const [pos, setPos] = useState(start);
   const id = useId();
-  const tag: CSSProperties = { position: "absolute", top: 16, zIndex: 2, padding: "6px 12px", borderRadius: 999, fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: ".08em", pointerEvents: "none", background: knob.bg, color: knob.fg, transition: "opacity .2s" };
+  const tag: CSSProperties = { position: "absolute", top: 16, zIndex: 2, padding: "6px 12px", borderRadius: 999, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, letterSpacing: ".08em", pointerEvents: "none", background: knob.bg, color: knob.fg, transition: "opacity .2s" };
 
   return (
     <div style={{ position: "relative", display: "grid", overflow: "hidden", userSelect: "none", ["--gc-ba-focus" as string]: knob.focus, ...style }}>
@@ -47,7 +47,7 @@ export default function BeforeAfter({ before, after, beforeLabel, afterLabel, st
       <input id={id} className="gc-ba-range" type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} aria-valuetext={`${pos}% ${beforeLabel.toLowerCase()}`} />
       <div className="gc-ba-handle" aria-hidden="true" style={{ position: "absolute", top: 0, bottom: 0, left: `${pos}%`, width: 0, zIndex: 2, pointerEvents: "none" }}>
         <span style={{ position: "absolute", top: 0, bottom: 0, left: -1, width: 2, background: knob.line }} />
-        <span className="gc-ba-knob" style={{ position: "absolute", top: "50%", left: -22, width: 44, height: 44, marginTop: -22, borderRadius: 999, background: knob.bg, color: knob.fg, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 24px rgba(0,0,0,.25)" }}>
+        <span className="gc-ba-knob" style={{ position: "absolute", top: "50%", left: -22, width: 44, height: 44, marginTop: -22, borderRadius: 999, background: knob.bg, color: knob.fg, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: knob.shadow }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
           </svg>
