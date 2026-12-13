@@ -94,7 +94,7 @@ export default function HowItFits() {
         One layer between your channels and your claim system. <span style={{ color: t.text3 }}>Nothing replaced.</span>
       </h2>
       <p style={{ margin: "20px 0 48px", fontSize: 18, color: t.text2, maxWidth: 660 }}>Follow one question down through it — from a member’s message to a checked answer, every step on record.</p>
-      <ExplodedLayers layers={LAYERS} colours={{ slab: t.surface2, edge: t.track, border: t.border, text: t.text, text2: t.text2, tagBg: t.surface2, light: t.brand }} />
+      <ExplodedLayers layers={LAYERS} colours={{ slab: t.surface2, edge: t.track, border: t.border, text: t.text, text2: t.text2, tagBg: t.surface2, light: t.brand, shadow: t.slabShadow }} />
     </section>
   );
 }

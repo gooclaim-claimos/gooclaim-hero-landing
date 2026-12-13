@@ -35,14 +35,23 @@ export const claimsBoardCss =
   `.gc-board{--gc-flap-seam:${t.border}}` +
   `@keyframes gcBoardPing{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}` +
   `.gc-board-ping{animation:gcBoardPing 1.8s cubic-bezier(.16,1,.3,1) infinite}` +
+  // Phones: the step wraps instead of being cut; two lines are always kept, so nothing jumps.
+  `@media (max-width:559px){.gc-board-did{display:flex;align-items:center;min-height:2.6em;line-height:1.3;white-space:normal!important}}` +
   `@media (prefers-reduced-motion:reduce){.gc-board-ping{animation:none}}`;
 
-/** A clock ring: how far along the claim is; a check once it is done. */
+const RING = 2 * Math.PI * 13;
+
+/** A clock ring: how far along the claim is; a check once it is done. Drawn as a
+ *  stroke so it glides to the next step (a conic gradient cannot: it jumps). */
 function Ring({ part, done }: { part: number; done: boolean }) {
   const c = done ? t.done : t.brand;
   return (
-    <span aria-hidden="true" style={{ position: "relative", flex: "none", width: 30, height: 30, borderRadius: 99, background: `conic-gradient(${c} ${part * 360}deg, ${t.track} 0deg)`, transition: "background .6s", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <span style={{ width: 22, height: 22, borderRadius: 99, background: t.surface, display: "flex", alignItems: "center", justifyContent: "center", color: c }}>
+    <span aria-hidden="true" style={{ position: "relative", flex: "none", width: 30, height: 30, borderRadius: 99, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" strokeWidth="4" style={{ position: "absolute", inset: 0, transform: "rotate(-90deg)" }}>
+        <circle cx="15" cy="15" r="13" style={{ stroke: t.track }} />
+        <circle cx="15" cy="15" r="13" strokeDasharray={RING} style={{ stroke: c, strokeDashoffset: RING * (1 - part), transition: "stroke-dashoffset .6s var(--gc-ease), stroke .6s var(--gc-ease)" }} />
+      </svg>
+      <span style={{ position: "relative", width: 22, height: 22, borderRadius: 99, display: "flex", alignItems: "center", justifyContent: "center", color: c }}>
         {done && (
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -72,18 +81,18 @@ export default function ClaimsBoard() {
   }, [ok, on]);
 
   return (
-    <div ref={setBox} className="gc-board" style={{ position: "relative", width: "100%", maxWidth: 520, borderRadius: 28, padding: 1, background: `linear-gradient(160deg, ${t.glassLine}, transparent 60%)`, boxShadow: t.cardShadow }}>
+    <div ref={setBox} className="gc-board" style={{ position: "relative", width: "100%", maxWidth: 520, textAlign: "left", borderRadius: 28, padding: 1, background: `linear-gradient(160deg, ${t.glassLine}, transparent 60%)`, boxShadow: t.cardShadow }}>
       <style>{claimsBoardCss}</style>
       <div style={{ borderRadius: 27, background: t.glassStrong, backdropFilter: "blur(18px)", WebkitBackdropFilter: "blur(18px)", padding: "18px 18px 14px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "0 4px 14px" }}>
           <span style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 600, fontSize: 15 }}>
-            <span style={{ position: "relative", width: 8, height: 8 }}>
+            <span style={{ position: "relative", flex: "none", width: 8, height: 8 }}>
               <span className="gc-board-ping" style={{ position: "absolute", inset: 0, borderRadius: 99, background: t.done }} />
               <span style={{ position: "absolute", inset: 0, borderRadius: 99, background: t.done }} />
             </span>
             Claims desk
           </span>
-          <span style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: ".1em", color: t.text3 }}>SAMPLE DATA</span>
+          <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3 }}>SAMPLE DATA</span>
         </div>
         <ul aria-live="off" style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
           {ROWS.map((r, i) => {
@@ -93,21 +102,21 @@ export default function ClaimsBoard() {
               <li key={r.id} style={{ padding: "14px 14px 12px", borderRadius: 18, background: t.surface, border: `1px solid ${t.border}` }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
                   <span style={{ minWidth: 0 }}>
-                    <span style={{ display: "block", fontFamily: mono, fontSize: 13, fontWeight: 500 }}>{r.id}</span>
+                    <span className="gc-data" style={{ display: "block", fontFamily: mono, fontSize: 13, fontWeight: 500 }}>{r.id}</span>
                     <span style={{ display: "block", fontSize: 12.5, color: t.text2 }}>{r.kind}</span>
                   </span>
-                  <SplitFlap text={r.steps[s]} cells={12} still={!ok} style={{ fontSize: "clamp(11px, 1.05vw, 14px)" }} cellStyle={{ ...cell, color: done ? t.done : t.text }} />
+                  <SplitFlap text={r.steps[s]} cells={12} still={!ok} style={{ fontSize: "clamp(12px, 1.05vw, 14px)" }} cellStyle={{ ...cell, color: done ? t.done : t.text }} />
                 </div>
                 <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10 }}>
                   <Ring part={(s + 1) / r.steps.length} done={done} />
-                  <span style={{ minWidth: 0, flex: 1, fontSize: 13, color: t.text2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.did[s]}</span>
-                  <span style={{ flex: "none", fontFamily: mono, fontSize: 10.5, padding: "3px 8px", borderRadius: 999, background: t.brandSoft, color: t.brand }}>{r.clock}</span>
+                  <span className="gc-board-did" style={{ minWidth: 0, flex: 1, fontSize: 13, color: t.text2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.did[s]}</span>
+                  <span style={{ flex: "none", fontFamily: mono, fontSize: 12, fontWeight: 500, padding: "3px 8px", borderRadius: 999, background: t.brandSoft, color: t.brand }}>{r.clock}</span>
                 </div>
               </li>
             );
           })}
         </ul>
-        <div style={{ marginTop: 12, textAlign: "center", fontFamily: mono, fontSize: 10, letterSpacing: ".1em", color: t.text3 }}>READ FROM YOUR CLAIM SYSTEM · EVERY STEP ON RECORD</div>
+        <div style={{ marginTop: 12, textAlign: "center", fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".06em", color: t.text3 }}>READ FROM YOUR CLAIM SYSTEM · EVERY STEP ON RECORD</div>
       </div>
     </div>
   );
