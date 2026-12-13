@@ -94,7 +94,7 @@ export default function Connects() {
             {legend(t.osCyan, "Middle ring · where your knowledge lives")}
             {legend(t.osGreen, "Outer ring · where your team works")}
           </div>
-          <Link to="/platform#connectors" style={{ display: "inline-flex", marginTop: 28, padding: "12px 20px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 15, fontWeight: 500 }}>
+          <Link to="/platform#connectors" className="gc-btn" style={{ display: "inline-flex", marginTop: 28, padding: "12px 20px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 15, fontWeight: 500 }}>
             See every connector →
           </Link>
         </div>

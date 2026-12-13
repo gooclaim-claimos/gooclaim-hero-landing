@@ -51,7 +51,7 @@ export default function Footer() {
             <Logo size={24} />
             Gooclaim OS
           </div>
-          <div style={{ marginTop: 10, fontSize: 14, color: t.text2 }}>The Claim OS for TPAs and insurers.</div>
+          <div style={{ marginTop: 10, fontSize: 14, color: t.text2 }}>The Claim OS for TPAs, Insurers and Hospitals.</div>
           <div style={{ marginTop: 16, fontFamily: mono, fontSize: 12, color: t.text3 }}>BENGALURU · INDIA</div>
           <Link to="/try" style={{ display: "inline-block", marginTop: 20, padding: "10px 18px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500, textDecoration: "none" }}>
             Try it live
@@ -59,7 +59,7 @@ export default function Footer() {
         </div>
         {COLS.map((c) => (
           <div key={c.title} style={{ flex: "0 1 140px", display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
-            <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.text3, marginBottom: 4 }}>{c.title}</div>
+            <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3, marginBottom: 4 }}>{c.title}</div>
             {c.links.map((l) => (
               <FooterAnchor key={l.label} link={l} />
             ))}

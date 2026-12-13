@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import ProblemCompare from "./ProblemCompare";
-import { mono, t } from "./theme";
+import { glow, mono, t } from "./theme";
 
-export const eyebrow = { fontFamily: mono, fontSize: 12, letterSpacing: ".08em", color: t.text3 } as const;
+export const eyebrow = { fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3 } as const;
 export const h2 = { margin: "16px 0 0", fontSize: "clamp(34px, 4.4vw, 56px)", lineHeight: 1.06, fontWeight: 500, letterSpacing: "-0.035em" } as const;
 
 export function TrustStrip() {
@@ -33,12 +33,12 @@ export default function Problem() {
       <p style={{ margin: "20px 0 0", fontSize: 18, color: t.text2, maxWidth: 640 }}>The decision is rarely the problem. Claims stop between the steps — waiting on a document, a reply or a person — while the clock the law sets keeps running.</p>
       <ProblemCompare />
       <div style={{ position: "relative", overflow: "hidden", marginTop: 16, padding: "32px 36px", borderRadius: 26, background: "#0B0F19", color: "#F5F5F4", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
-        <div aria-hidden="true" style={{ position: "absolute", width: 420, height: 420, left: -140, top: -220, borderRadius: 999, background: "radial-gradient(circle, rgba(59,130,246,.5) 0%, rgba(59,130,246,0) 65%)", animation: "gcDrift 14s ease-in-out infinite" }} />
-        <div aria-hidden="true" style={{ position: "absolute", width: 380, height: 380, right: -120, bottom: -220, borderRadius: 999, background: "radial-gradient(circle, rgba(34,211,238,.35) 0%, rgba(34,211,238,0) 65%)" }} />
+        <div aria-hidden="true" style={{ position: "absolute", width: 420, height: 420, left: -140, top: -220, borderRadius: 999, background: glow("rgba(59,130,246,.5)"), animation: "gcDrift 14s ease-in-out infinite" }} />
+        <div aria-hidden="true" style={{ position: "absolute", width: 380, height: 380, right: -120, bottom: -220, borderRadius: 999, background: glow("rgba(34,211,238,.35)") }} />
         <div style={{ position: "relative", fontSize: 19, maxWidth: 760 }}>
           <b style={{ fontWeight: 600 }}>Gooclaim OS moves the claim.</b> <span style={{ color: "#D6D3D1" }}>It chases what is owed, watches every clock and tells the member — all on the record, without replacing the system that decides.</span>
         </div>
-        <Link to="/platform" style={{ position: "relative", padding: "12px 22px", borderRadius: 999, background: "#F5F5F4", color: "#0C0A09", fontSize: 14, fontWeight: 500 }}>How it works →</Link>
+        <Link to="/platform" className="gc-btn" style={{ position: "relative", padding: "12px 22px", borderRadius: 999, background: "#F5F5F4", color: "#0C0A09", fontSize: 14, fontWeight: 500 }}>How it works →</Link>
       </div>
     </section>
   );

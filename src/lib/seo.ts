@@ -3,7 +3,7 @@ export const SITE = {
   name: "Gooclaim OS",
   brand: "Gooclaim",
   twitter: "@gooclaim",
-  defaultTitle: "Gooclaim OS · The Claim OS for TPAs, insurers and hospitals",
+  defaultTitle: "Gooclaim OS · The Claim OS for TPAs, Insurers and Hospitals",
   defaultDescription:
     "Gooclaim OS is a Claim OS for TPAs, insurers and hospitals: email, WhatsApp and voice calls answered from your claim system, with every step on record.",
   defaultOgImage: "/og-home-v3.png",
@@ -29,7 +29,7 @@ export const COUNTRY_ALTERNATES = [
 ];
 
 export const SEO_HOME: PageSEO = {
-  title: "Gooclaim OS · The Claim OS for TPAs, insurers and hospitals",
+  title: "Gooclaim OS · The Claim OS for TPAs, Insurers and Hospitals",
   description:
     "Gooclaim OS is a Claim OS for TPAs, insurers and hospitals: email, WhatsApp and voice calls answered from your claim system, with every step on record.",
   keywords:
@@ -37,7 +37,7 @@ export const SEO_HOME: PageSEO = {
 };
 
 export const SEO_INDIA: PageSEO = {
-  title: "Gooclaim OS India · The Claim OS for India's TPAs and insurers",
+  title: "Gooclaim OS India · The Claim OS for India's TPAs and Insurers",
   description:
     "Gooclaim OS for India: IRDAI's 1-hour, 3-hour and 15-day clocks on every claim, DPDP consent before a word, and members answered on messaging tools and email in English, Hindi and Hinglish.",
   keywords:

@@ -5,10 +5,11 @@ import { eyebrow, h2 } from "./Problem";
 import { mono, t } from "./theme";
 import { useSampleDates } from "./useSampleDates";
 
+// Most urgent first, and the pill says how long is left in words: the colour only repeats it.
 const PULSE = [
-  { id: SAMPLE_QUEUE[1], what: "Discharge summary pending", clock: "IRDAI 3-hour", bg: t.amberBg, c: t.amber },
-  { id: SAMPLE_QUEUE[0], what: "Document from member", clock: "15-day", bg: t.greenSoft, c: t.green },
-  { id: SAMPLE_QUEUE[2], what: "Cashless pre-auth waiting", clock: "IRDAI 1-hour", bg: t.redBg, c: t.red },
+  { id: SAMPLE_QUEUE[2], what: "Cashless pre-auth waiting", clock: "IRDAI 1-hour", left: "12 min left", bg: t.redBg, c: t.red },
+  { id: SAMPLE_QUEUE[1], what: "Discharge summary pending", clock: "IRDAI 3-hour", left: "50 min left", bg: t.amberBg, c: t.amber },
+  { id: SAMPLE_QUEUE[0], what: "Document from member", clock: "15-day", left: "9 days left", bg: t.greenSoft, c: t.green },
 ];
 
 const LEDGER = [
@@ -20,14 +21,14 @@ const LEDGER = [
 
 const h3: CSSProperties = { margin: "12px 0 0", fontSize: 36, lineHeight: 1.1, fontWeight: 500, letterSpacing: "-0.03em" };
 const lead: CSSProperties = { margin: "14px 0 0", color: t.text2, fontSize: 17 };
-const pill: CSSProperties = { display: "inline-block", marginTop: 26, padding: "11px 20px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500 };
-const card: CSSProperties = { margin: "0 auto", background: t.surface, border: `1px solid ${t.border}`, borderRadius: 22, boxShadow: "0 24px 60px rgba(15,23,42,.14)" };
-const sample = <span style={{ fontFamily: mono, fontSize: 11, color: t.text3 }}>SAMPLE</span>;
+const pill: CSSProperties = { display: "inline-block", whiteSpace: "nowrap", marginTop: 26, padding: "11px 20px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500 };
+const card: CSSProperties = { margin: "0 auto", background: t.surface, border: `1px solid ${t.border}`, borderRadius: 22 };
+const sample = <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, color: t.text3 }}>SAMPLE</span>;
 
 function Copy({ label, color, title, body, points, cta }: { label: string; color: string; title: string; body: string; points: string[]; cta: ReactNode }) {
   return (
     <div style={{ flex: "1 1 360px", minWidth: 0 }}>
-      <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".08em", color }}>{label}</div>
+      <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color }}>{label}</div>
       <h3 style={h3}>{title}</h3>
       <p style={lead}>{body}</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 22, fontSize: 15 }}>
@@ -46,9 +47,9 @@ function MembersChat() {
   const dates = useSampleDates();
   const me: CSSProperties = { alignSelf: "flex-end", padding: "10px 14px", borderRadius: "16px 16px 4px 16px", background: t.btnBg, color: t.btnText };
   const them: CSSProperties = { alignSelf: "flex-start", padding: "10px 14px", borderRadius: "16px 16px 16px 4px", background: t.surface2 };
-  const tag: CSSProperties = { fontFamily: mono, fontSize: 10, padding: "4px 8px", borderRadius: 999, background: t.blueSoft, color: t.blue };
+  const tag: CSSProperties = { fontFamily: mono, fontSize: 11, fontWeight: 500, padding: "4px 8px", borderRadius: 999, background: t.blueSoft, color: t.blue };
   return (
-    <div style={{ ...card, maxWidth: 420, padding: 18, display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
+    <div style={{ ...card, boxShadow: t.shadowMembers, maxWidth: 420, padding: 18, display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, borderBottom: `1px solid ${t.border}` }}>
         <b style={{ fontWeight: 600 }}>WhatsApp · Claims desk</b>
         {sample}
@@ -84,7 +85,7 @@ export default function ThreeJobs() {
 
       <div id="orion" style={{ marginTop: 96, display: "flex", flexWrap: "wrap-reverse", gap: 48, alignItems: "center" }}>
         <div style={panel(t.panelOrion)}>
-          <div style={{ ...card, maxWidth: 460, padding: 20, fontSize: 14 }}>
+          <div style={{ ...card, boxShadow: t.shadowOrion, maxWidth: 460, padding: 20, fontSize: 14 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <b style={{ fontWeight: 600 }}>Work Pulse</b>
               {sample}
@@ -93,10 +94,10 @@ export default function ThreeJobs() {
               {PULSE.map((r) => (
                 <div key={r.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 14, border: `1px solid ${t.border}`, background: t.surface2 }}>
                   <div>
-                    <div style={{ fontWeight: 500 }}>{r.id}</div>
-                    <div style={{ fontSize: 13, color: t.text2 }}>{r.what}</div>
+                    <div className="gc-data" style={{ fontFamily: mono, fontSize: 13, fontWeight: 500 }}>{r.id}</div>
+                    <div style={{ fontSize: 13, color: t.text2 }}>{r.what} · <span style={{ whiteSpace: "nowrap" }}>{r.clock}</span></div>
                   </div>
-                  <span style={{ fontFamily: mono, fontSize: 11, padding: "4px 10px", borderRadius: 999, background: r.bg, color: r.c, whiteSpace: "nowrap" }}>{r.clock}</span>
+                  <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, padding: "4px 10px", borderRadius: 999, background: r.bg, color: r.c, whiteSpace: "nowrap" }}>{r.left}</span>
                 </div>
               ))}
             </div>
@@ -111,16 +112,16 @@ export default function ThreeJobs() {
       <div id="security" style={{ marginTop: 96, display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
         <Copy label="FOR COMPLIANCE" color={t.amber} title="Every claim, on the record." body="The regulator's clocks on every claim, complaints with their own deadlines, turnaround reports from the record, and an append-only audit trail." points={["Consent and data protection by design", "Strict per-tenant isolation", "Tested every day, on every channel"]} cta={<Link to="/security" style={pill}>Security &amp; compliance</Link>} />
         <div style={panel(t.panelCompliance)}>
-          <div style={{ ...card, maxWidth: 460, padding: 20, fontSize: 13 }}>
+          <div style={{ ...card, boxShadow: t.shadowCompliance, maxWidth: 460, padding: 20, fontSize: 13 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 14 }}>
               <b style={{ fontWeight: 600 }}>Audit ledger · {SAMPLE_CLAIM.number}</b>
               {sample}
             </div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 12 }}>
-              {LEDGER.map((l) => (
-                <div key={l.ev} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "11px 0", borderBottom: `1px solid ${t.border}` }}>
+              {LEDGER.map((l, i) => (
+                <div key={l.ev} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "11px 0", borderTop: i ? `1px solid ${t.border}` : "none" }}>
                   <span style={{ fontFamily: mono }}>{l.ev}</span>
-                  <span style={{ fontFamily: mono, color: t.text3 }}>{l.hash}</span>
+                  <span className="gc-data" style={{ fontFamily: mono, color: t.text3 }}>{l.hash}</span>
                 </div>
               ))}
             </div>

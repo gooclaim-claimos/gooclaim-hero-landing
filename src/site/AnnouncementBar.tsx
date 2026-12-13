@@ -30,9 +30,9 @@ export default function AnnouncementBar({ colors }: { colors: { bg: string; text
   return (
     <div className="gc-ann" role="region" aria-label="Announcement" style={{ position: "relative", background: colors.bg, color: colors.text, fontSize: 13, padding: "8px 48px", display: "flex", justifyContent: "center", alignItems: "center", gap: 12, flexWrap: "wrap", textAlign: "center" }}>
       <style>{announcementCss}</style>
-      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, letterSpacing: ".1em", padding: "2px 8px", borderRadius: 999, border: "1px solid rgba(255,255,255,.25)" }}>EARLY ACCESS</span>
+      <span className="gc-ann-pill" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, letterSpacing: ".06em", whiteSpace: "nowrap", padding: "2px 8px", borderRadius: 999, border: "1px solid rgba(255,255,255,.25)" }}>EARLY ACCESS</span>
       <span className="gc-wide-text">Voice calls are now in early access — English, Hindi and Hinglish.</span>
-      <span className="gc-narrow-text">Voice calls</span>
+      <span className="gc-narrow-text" style={{ whiteSpace: "nowrap" }}>Voice calls · early access</span>
       <Link to="/call" style={{ background: colors.btnBg, color: colors.btnText, padding: "3px 12px", borderRadius: 999, fontWeight: 500, whiteSpace: "nowrap" }}>
         Try a 30-second call
       </Link>

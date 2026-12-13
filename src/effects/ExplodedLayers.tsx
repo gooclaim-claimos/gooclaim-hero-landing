@@ -29,7 +29,7 @@ export interface Layer {
 
 interface Props {
   layers: Layer[];
-  colours: { slab: string; edge: string; border: string; text: string; text2: string; tagBg: string; light: string };
+  colours: { slab: string; edge: string; border: string; text: string; text2: string; tagBg: string; light: string; shadow: string };
 }
 
 const mono = "'JetBrains Mono', monospace";
@@ -81,7 +81,7 @@ export default function ExplodedLayers({ layers, colours }: Props) {
                 <div style={{ position: "relative", height: "100%" }}>
                   {/* Thickness, face, and the glow that comes and goes with the light. */}
                   <span aria-hidden="true" className="gc-iso-slab" style={{ marginTop: 9, background: colours.edge }} />
-                  <span aria-hidden="true" className="gc-iso-slab" style={{ background: colours.slab, border: `1px solid ${colours.border}`, boxShadow: "0 24px 50px rgba(0,0,0,.16)" }} />
+                  <span aria-hidden="true" className="gc-iso-slab" style={{ background: colours.slab, border: `1px solid ${colours.border}`, boxShadow: colours.shadow }} />
                   <span aria-hidden="true" className="gc-iso-slab gc-iso-glow" style={{ border: `1.5px solid ${l.tint}`, background: `color-mix(in srgb, ${l.tint} 16%, transparent)`, boxShadow: `0 0 46px color-mix(in srgb, ${l.tint} 55%, transparent)`, animationDelay: delay }} />
                   <div aria-hidden="true" className="gc-iso-icons" style={{ position: "absolute", left: "50%", top: "50%", display: "flex", gap: 8, animationDelay: `${-i * 1.2}s` }}>
                     {l.icons}
@@ -92,7 +92,7 @@ export default function ExplodedLayers({ layers, colours }: Props) {
                   <div style={{ position: "relative", minWidth: 0, padding: "10px 14px" }}>
                     <span aria-hidden="true" className="gc-iso-glow" style={{ position: "absolute", inset: 0, borderRadius: 14, border: `1px solid color-mix(in srgb, ${l.tint} 60%, transparent)`, background: `color-mix(in srgb, ${l.tint} 7%, transparent)`, animationDelay: delay }} />
                     <div style={{ position: "relative" }}>
-                      <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: ".1em", color: l.tint }}>
+                      <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: l.tint }}>
                         {String(i + 1).padStart(2, "0")} · {l.label.toUpperCase()}
                       </div>
                       <div style={{ marginTop: 4, fontSize: 18, fontWeight: 600, letterSpacing: "-0.02em", color: colours.text }}>{l.title}</div>
@@ -100,7 +100,7 @@ export default function ExplodedLayers({ layers, colours }: Props) {
                       {l.tags && (
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
                           {l.tags.map((t) => (
-                            <span key={t} style={{ fontFamily: mono, fontSize: 10, letterSpacing: ".06em", padding: "3px 8px", borderRadius: 999, background: colours.tagBg, color: colours.text2 }}>
+                            <span key={t} style={{ fontFamily: mono, fontSize: 11, fontWeight: 500, letterSpacing: ".06em", padding: "3px 8px", borderRadius: 999, background: colours.tagBg, color: colours.text2 }}>
                               {t}
                             </span>
                           ))}

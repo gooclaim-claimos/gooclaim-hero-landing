@@ -439,8 +439,13 @@ main {
   .gc-narrow-text {
     display: inline;
   }
+  /* One line on a phone: the pill's words move into the text. */
   .gc-ann {
     flex-wrap: nowrap !important;
+    padding: 8px 44px 8px 12px !important;
+  }
+  .gc-ann-pill {
+    display: none;
   }
   .gc-cta-row {
     flex-direction: column;
@@ -454,6 +459,12 @@ main {
   }
   .gc-chat-box {
     height: 520px !important;
+  }
+}
+
+@media (max-width: 379px) {
+  .gc-narrow-text {
+    display: none;
   }
 }
 

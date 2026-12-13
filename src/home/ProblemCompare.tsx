@@ -17,7 +17,7 @@ const PARTIES = [
 const TILT = ["-2.2deg", "1.6deg", "-1.2deg", "2deg"];
 
 const layer: CSSProperties = { padding: "64px clamp(16px, 3vw, 36px) 28px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: 14, alignContent: "start", minHeight: "100%" };
-const who: CSSProperties = { fontFamily: mono, fontSize: 11.5, letterSpacing: ".08em" };
+const who: CSSProperties = { fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em" };
 
 function Clock({ ok }: { ok: boolean }) {
   return (
@@ -33,7 +33,8 @@ const Before = (
     {PARTIES.map((p, i) => (
       <div key={p.who} style={{ padding: 22, borderRadius: 22, background: t.surface, border: `1px dashed ${p.hot ? t.hotBorder : t.border}`, transform: `rotate(${TILT[i]})` }}>
         <div style={{ ...who, color: p.hot ? t.red : t.text3 }}>{p.who}</div>
-        <div style={{ marginTop: 8, fontSize: 21, fontWeight: 500, letterSpacing: "-0.02em" }}>{p.before}</div>
+        {/* The opening quote hangs outside, so the words line up with the label above. */}
+        <div style={{ marginTop: 8, textIndent: "-0.45em", fontSize: 21, fontWeight: 500, letterSpacing: "-0.02em" }}>{p.before}</div>
       </div>
     ))}
     <Clock ok={false} />
@@ -68,7 +69,7 @@ export default function ProblemCompare() {
       afterLabel="WITH GOOCLAIM OS"
       start={55}
       style={{ marginTop: 48, borderRadius: 28, border: `1px solid ${t.border}`, boxShadow: t.softShadow }}
-      knob={{ bg: t.btnBg, fg: t.btnText, line: t.text, focus: t.brand }}
+      knob={{ bg: t.btnBg, fg: t.btnText, line: t.text, focus: t.brand, shadow: t.floatShadow }}
     />
   );
 }
