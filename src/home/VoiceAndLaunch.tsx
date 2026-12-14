@@ -4,7 +4,8 @@ import LazyParticleLogo from "@/effects/LazyParticleLogo";
 import Magnetic from "@/effects/Magnetic";
 import { openWaitlist } from "@/lib/waitlist";
 import { eyebrow, h2 } from "./Problem";
-import { glow, mono, quietPill, t } from "./theme";
+import { mono, quietPill, t } from "./theme";
+import { glow } from "@/theme/glow";
 
 const STEPS = [
   { n: "1", title: "Connect your claims system", desc: "By API, a secure file drop or a batch upload. Your knowledge library joins the same way.", note: "Read-only. Nothing is ever written back." },

@@ -1,3 +1,4 @@
+import { corner } from "@/theme/glow";
 import { makeTheme } from "@/theme/theme";
 
 export const { t, css } = makeTheme("orion", {
@@ -24,8 +25,8 @@ export const { t, css } = makeTheme("orion", {
   ],
   cardShadow: ["0 24px 64px rgba(6,78,59,.12)", "0 30px 80px rgba(0,0,0,.5)"],
   panel: [
-    "radial-gradient(70% 80% at 10% 10%, #A7F3D0 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, #BFDBFE 0%, rgba(0,0,0,0) 60%), #ECF7F2",
-    "radial-gradient(70% 80% at 10% 10%, rgba(16,185,129,.28) 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, rgba(59,130,246,.18) 0%, rgba(0,0,0,0) 60%), #0A1311",
+    `${corner("70% 80% at 10% 10%", "#A7F3D0")}, ${corner("60% 70% at 95% 95%", "#BFDBFE")}, #ECF7F2`,
+    `${corner("70% 80% at 10% 10%", "rgba(16,185,129,.28)")}, ${corner("60% 70% at 95% 95%", "rgba(59,130,246,.18)")}, #0A1311`,
   ],
   redSoft: ["#FEF2F2", "rgba(239,68,68,.15)"],
   amberSoft: ["#FFFBEB", "rgba(245,158,11,.15)"],

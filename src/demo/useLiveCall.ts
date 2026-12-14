@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { hasDevanagari, type CallLang } from "./speech";
 import { track } from "@/lib/track";
 
@@ -42,6 +42,9 @@ interface Opened {
 interface Session {
   endSession(): Promise<void>;
   sendUserMessage(text: string): void;
+  /** Loudness now, 0 to 1 over the voice range; 0 when the call is over. */
+  getInputVolume(): number;
+  getOutputVolume(): number;
 }
 
 /** gooclaim-voice app/time_limit.TIME_UP — the page's own end-of-trial word. */
@@ -75,6 +78,9 @@ export function useLiveCall() {
   const limit = useRef(30);
 
   const log = useCallback((ev: string, detail: string) => setEvents((e) => e.concat({ ev, detail, time: clock() })), []);
+
+  // How loud each side is now, read every frame by VoiceBars.
+  const voices = useMemo(() => ({ caller: () => session.current?.getInputVolume() ?? 0, agent: () => session.current?.getOutputVolume() ?? 0 }), []);
 
   const end = useCallback(async () => {
     const s = session.current;
@@ -214,6 +220,7 @@ export function useLiveCall() {
     trialEnded: phase === "ended" && cut,
     remaining: phase === "live" ? Math.max(0, limitS - elapsed) : phase === "ended" ? 0 : limitS,
     inCall: phase === "connecting" || phase === "live",
+    voices,
     start,
     end,
   };

@@ -1,3 +1,4 @@
+import { corner } from "@/theme/glow";
 import type { CSSProperties } from "react";
 import { makeTheme } from "@/theme/theme";
 
@@ -25,12 +26,12 @@ export const { t, css } = makeTheme("plat", {
   numOn: ["#fff", "#07090F"],
   doneDot: ["#059669", "#10B981"],
   panel: [
-    "radial-gradient(70% 80% at 15% 10%, #DBE6FE 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 90% 95%, #CFF5FB 0%, rgba(0,0,0,0) 60%), #EEF2F7",
-    "radial-gradient(70% 80% at 15% 10%, rgba(59,130,246,.30) 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 90% 95%, rgba(34,211,238,.18) 0%, rgba(0,0,0,0) 60%), #0B0F19",
+    `${corner("70% 80% at 15% 10%", "#DBE6FE")}, ${corner("60% 70% at 90% 95%", "#CFF5FB")}, #EEF2F7`,
+    `${corner("70% 80% at 15% 10%", "rgba(59,130,246,.30)")}, ${corner("60% 70% at 90% 95%", "rgba(34,211,238,.18)")}, #0B0F19`,
   ],
   panelAmber: [
-    "radial-gradient(70% 80% at 10% 10%, #FED7AA 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, #FECACA 0%, rgba(0,0,0,0) 60%), #FBF3EA",
-    "radial-gradient(70% 80% at 10% 10%, rgba(249,115,22,.30) 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, rgba(239,68,68,.16) 0%, rgba(0,0,0,0) 60%), #140F0B",
+    `${corner("70% 80% at 10% 10%", "#FED7AA")}, ${corner("60% 70% at 95% 95%", "#FECACA")}, #FBF3EA`,
+    `${corner("70% 80% at 10% 10%", "rgba(249,115,22,.30)")}, ${corner("60% 70% at 95% 95%", "rgba(239,68,68,.16)")}, #140F0B`,
   ],
 });
 

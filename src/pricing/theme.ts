@@ -1,3 +1,4 @@
+import { corner, glow } from "@/theme/glow";
 import { makeTheme } from "@/theme/theme";
 
 export const { t, css } = makeTheme("price", {
@@ -17,10 +18,10 @@ export const { t, css } = makeTheme("price", {
   green: ["#047857", "#34D399"],
   greenSoft: ["#ECFDF5", "rgba(52,211,153,.12)"],
   red: ["#B91C1C", "#FCA5A5"],
-  glow: ["radial-gradient(circle, rgba(37,99,235,.16) 0%, rgba(0,0,0,0) 65%)", "radial-gradient(circle, rgba(59,130,246,.28) 0%, rgba(0,0,0,0) 65%)"],
+  glow: [glow("rgba(37,99,235,.16)"), glow("rgba(59,130,246,.28)")],
   panel: [
-    "radial-gradient(70% 80% at 10% 10%, #DBE6FE 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, #CFF5FB 0%, rgba(0,0,0,0) 60%), #EEF2F7",
-    "radial-gradient(70% 80% at 10% 10%, rgba(59,130,246,.26) 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, rgba(34,211,238,.16) 0%, rgba(0,0,0,0) 60%), #0B0F19",
+    `${corner("70% 80% at 10% 10%", "#DBE6FE")}, ${corner("60% 70% at 95% 95%", "#CFF5FB")}, #EEF2F7`,
+    `${corner("70% 80% at 10% 10%", "rgba(59,130,246,.26)")}, ${corner("60% 70% at 95% 95%", "rgba(34,211,238,.16)")}, #0B0F19`,
   ],
   // The featured (Production) card is inverted against the page.
   featBg: ["#0C0A09", "#F5F5F4"],

@@ -1,3 +1,4 @@
+import { corner } from "@/theme/glow";
 import { makeTheme } from "@/theme/theme";
 
 export const tryTheme = makeTheme("try", {
@@ -22,8 +23,8 @@ export const tryTheme = makeTheme("try", {
   meText: ["#FAFAF9", "#0C0A09"],
   tabShadow: ["0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.06)", "0 6px 18px rgba(0,0,0,.4)"],
   panel: [
-    "radial-gradient(70% 80% at 15% 10%, #DBE6FE 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 90% 95%, #CFF5FB 0%, rgba(0,0,0,0) 60%), #EEF2F7",
-    "radial-gradient(70% 80% at 15% 10%, rgba(59,130,246,.30) 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 90% 95%, rgba(34,211,238,.18) 0%, rgba(0,0,0,0) 60%), #0B0F19",
+    `${corner("70% 80% at 15% 10%", "#DBE6FE")}, ${corner("60% 70% at 90% 95%", "#CFF5FB")}, #EEF2F7`,
+    `${corner("70% 80% at 15% 10%", "rgba(59,130,246,.30)")}, ${corner("60% 70% at 90% 95%", "rgba(34,211,238,.18)")}, #0B0F19`,
   ],
 });
 

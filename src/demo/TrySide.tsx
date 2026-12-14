@@ -18,7 +18,7 @@ export default function TrySide({ uploaded, log }: { uploaded: boolean; log: Log
   return (
     <div style={{ flex: "1 1 320px", minWidth: 0, display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ padding: 22, borderRadius: 22, border: `1px solid ${t.border}`, background: t.surface }}>
-        <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.text3 }}>YOU ARE THE MEMBER</div>
+        <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3 }}>YOU ARE THE MEMBER</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 14, fontSize: 14 }}>
           <Row k="Claim" v={`${SAMPLE_CLAIM.number} · Health`} />
           <Row k="Claim type" v={SAMPLE_CLAIM.type} />
@@ -28,7 +28,7 @@ export default function TrySide({ uploaded, log }: { uploaded: boolean; log: Log
       </div>
       <div style={{ flex: 1, padding: 22, borderRadius: 22, border: `1px solid ${t.border}`, background: t.surface, display: "flex", flexDirection: "column", minHeight: 320 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.text3 }}>WHAT THE OS DID · LIVE</div>
+          <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3 }}>WHAT THE OS DID · LIVE</div>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: t.green }}>
             <span style={{ width: 7, height: 7, borderRadius: 999, background: t.green }} />
             Audit ledger
@@ -47,7 +47,7 @@ export default function TrySide({ uploaded, log }: { uploaded: boolean; log: Log
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                     <span style={{ fontFamily: mono, fontSize: 12 }}>{lg.ev}</span>
-                    <span style={{ fontFamily: mono, fontSize: 11, color: t.text3 }}>{lg.time}</span>
+                    <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, color: t.text3 }}>{lg.time}</span>
                   </div>
                   <div style={{ fontSize: 13, color: t.text2 }}>{lg.detail}</div>
                 </div>

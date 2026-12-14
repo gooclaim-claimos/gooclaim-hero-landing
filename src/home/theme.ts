@@ -1,17 +1,8 @@
+import { corner, glow } from "@/theme/glow";
 import { makeTheme } from "@/theme/theme";
 
-/**
- * The colour stops of a glow that fades out on an ease-in-out curve. A plain
- * two-stop fade drops at one speed and stops dead, which the eye reads as an edge.
- */
-const EASE: [at: number, strength: number][] = [[0, 100], [0.19, 93], [0.34, 80], [0.47, 64], [0.57, 49], [0.65, 37], [0.73, 26], [0.8, 16], [0.87, 8], [0.94, 2], [1, 0]];
-const fade = (color: string, end: number) => EASE.map(([at, k]) => `color-mix(in srgb, ${color} ${k}%, transparent) ${+(at * end).toFixed(1)}%`).join(", ");
-
-/** A round glow: `color` at the centre, gone at 65%. */
-export const glow = (color: string) => `radial-gradient(circle, ${fade(color, 65)})`;
-
 const wash = (a: string, b: string, base: string) =>
-  `radial-gradient(80% 90% at 12% 15%, ${fade(a, 60)}), radial-gradient(70% 80% at 92% 88%, ${fade(b, 60)}), ${base}`;
+  `${corner("80% 90% at 12% 15%", a)}, ${corner("70% 80% at 92% 88%", b)}, ${base}`;
 
 /** The homepage's own token pairs, as the design tunes them. */
 const theme = makeTheme("home", {
@@ -112,7 +103,6 @@ export const homeCss =
   // The trust strip is a pill on one line; once it wraps it becomes a rounded card.
   `@media (max-width:860px){.gc-home .gc-trust{border-radius:24px!important;padding:22px!important;gap:16px!important}.gc-home .gc-trust-items{gap:10px 20px!important;font-size:16px!important}}` +
   `@keyframes gcDrift{0%{transform:translate(0,0)}50%{transform:translate(40px,-24px)}100%{transform:translate(0,0)}}` +
-  `@keyframes gcBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}` +
   `@keyframes gcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}`;
 
 /** Every button that is not "Book a walkthrough": quiet, so the page has one primary action. */

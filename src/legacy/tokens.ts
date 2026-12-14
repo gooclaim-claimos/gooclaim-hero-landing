@@ -1,3 +1,4 @@
+import { corner, glow } from "@/theme/glow";
 import { makeTheme } from "@/theme/theme";
 
 /**
@@ -20,10 +21,10 @@ export const { t, css } = makeTheme("lg", {
   brandSoft: ["#EEF3FF", "rgba(96,165,250,.13)"],
   brandLine: ["#C7D7FE", "rgba(96,165,250,.35)"],
   brandGrad: ["linear-gradient(90deg, #1D4ED8 0%, #0891B2 100%)", "linear-gradient(90deg, #60A5FA 0%, #22D3EE 100%)"],
-  glow: ["radial-gradient(circle, rgba(37,99,235,.16) 0%, rgba(0,0,0,0) 65%)", "radial-gradient(circle, rgba(59,130,246,.28) 0%, rgba(0,0,0,0) 65%)"],
+  glow: [glow("rgba(37,99,235,.16)"), glow("rgba(59,130,246,.28)")],
   panel: [
-    "radial-gradient(70% 80% at 10% 10%, #DBE6FE 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, #CFF5FB 0%, rgba(0,0,0,0) 60%), #EEF2F7",
-    "radial-gradient(70% 80% at 10% 10%, rgba(59,130,246,.26) 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 70% at 95% 95%, rgba(34,211,238,.16) 0%, rgba(0,0,0,0) 60%), #0B0F19",
+    `${corner("70% 80% at 10% 10%", "#DBE6FE")}, ${corner("60% 70% at 95% 95%", "#CFF5FB")}, #EEF2F7`,
+    `${corner("70% 80% at 10% 10%", "rgba(59,130,246,.26)")}, ${corner("60% 70% at 95% 95%", "rgba(34,211,238,.16)")}, #0B0F19`,
   ],
   green: ["#047857", "#34D399"],
   greenSoft: ["#ECFDF5", "rgba(52,211,153,.12)"],

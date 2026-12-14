@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ProblemCompare from "./ProblemCompare";
-import { glow, mono, t } from "./theme";
+import { mono, t } from "./theme";
+import { glow } from "@/theme/glow";
 
 export const eyebrow = { fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3 } as const;
 export const h2 = { margin: "16px 0 0", fontSize: "clamp(34px, 4.4vw, 56px)", lineHeight: 1.06, fontWeight: 500, letterSpacing: "-0.035em" } as const;

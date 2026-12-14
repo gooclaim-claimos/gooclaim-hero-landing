@@ -29,7 +29,7 @@ export default function TryChat({ chat }: { chat: Chat }) {
         </button>
       </div>
       <div ref={scroller} style={{ flex: 1, overflowY: "auto", padding: 18, display: "flex", flexDirection: "column", gap: 10, background: t.chatBg }}>
-        <div style={{ alignSelf: "center", fontFamily: mono, fontSize: 10, letterSpacing: ".06em", color: t.text3, padding: "4px 10px", borderRadius: 999, background: t.surface, border: `1px solid ${t.border}` }}>
+        <div style={{ alignSelf: "center", fontFamily: mono, fontSize: 11, fontWeight: 500, letterSpacing: ".06em", color: t.text3, padding: "4px 10px", borderRadius: 999, background: t.surface, border: `1px solid ${t.border}` }}>
           SAMPLE DATA · NOTHING HERE IS REAL
         </div>
         {chat.msgs.map((m, i) => {
@@ -46,7 +46,7 @@ export default function TryChat({ chat }: { chat: Chat }) {
                   Upload securely
                 </button>
               )}
-              {m.tag && <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: ".05em", color: t.brand }}>{m.tag}</span>}
+              {m.tag && <span style={{ fontFamily: mono, fontSize: 11, fontWeight: 500, letterSpacing: ".05em", color: t.brand }}>{m.tag}</span>}
             </div>
           );
         })}

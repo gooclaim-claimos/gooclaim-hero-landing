@@ -1,3 +1,4 @@
+import { corner, glow } from "@/theme/glow";
 import { makeTheme, type TokenPairs } from "@/theme/theme";
 
 export type SegmentKey = "tpas" | "insurers" | "hospitals" | "health";
@@ -10,9 +11,8 @@ const PALETTES: Record<SegmentKey, { l: string[]; d: string[] }> = {
   health: { l: ["#B45309", "#FEF3C7", "#FED7AA", "#FECACA", "#FBF3EA", "#BE123C"], d: ["#FCD34D", "rgba(252,211,77,.12)", "rgba(249,115,22,.28)", "rgba(239,68,68,.16)", "#140F0B", "#FDA4AF"] },
 };
 
-const panel = (p: string[]) => `radial-gradient(80% 90% at 10% 10%, ${p[2]} 0%, rgba(0,0,0,0) 60%), radial-gradient(70% 80% at 95% 95%, ${p[3]} 0%, rgba(0,0,0,0) 60%), ${p[4]}`;
+const panel = (p: string[]) => `${corner("80% 90% at 10% 10%", p[2])}, ${corner("70% 80% at 95% 95%", p[3])}, ${p[4]}`;
 const grad = (p: string[]) => `linear-gradient(90deg, ${p[0]} 0%, ${p[5]} 100%)`;
-const glow = (p: string[]) => `radial-gradient(circle, ${p[2]} 0%, rgba(0,0,0,0) 65%)`;
 
 const pairs: TokenPairs = {
   bg: ["#FAFAF9", "#07090F"],
@@ -32,7 +32,7 @@ for (const [k, { l, d }] of Object.entries(PALETTES)) {
   pairs[`${k}Soft`] = [l[1], d[1]];
   pairs[`${k}Panel`] = [panel(l), panel(d)];
   pairs[`${k}Grad`] = [grad(l), grad(d)];
-  pairs[`${k}Glow`] = [glow(l), glow(d)];
+  pairs[`${k}Glow`] = [glow(l[2]), glow(d[2])];
 }
 
 export const { t, css } = makeTheme("sol", pairs);
