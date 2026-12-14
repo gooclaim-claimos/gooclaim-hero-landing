@@ -34,6 +34,4 @@ export const callTheme = makeTheme("call", {
 
 export const CALL_CSS = `${callTheme.css}
 .call-page a{text-decoration:none;color:inherit}
-@keyframes gcRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.55);opacity:0}}
-@keyframes gcBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes gcDrift{0%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}100%{transform:translate(0,0)}}`;

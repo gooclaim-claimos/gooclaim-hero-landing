@@ -44,7 +44,7 @@ export default function VoiceBars({ voices, showing, bars = 7, height = 56, widt
     const middle = (els.length - 1) / 2;
     const size = els.map((_, i) => Math.max(0.2, 1 - Math.abs(i - middle) * TAPER));
     // Asked for less motion: a still shape that reads as a voice, and no loop.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       els.forEach((el, i) => (el.style.clipPath = clip(size[i] * 0.6, height, width)));
       return;
     }

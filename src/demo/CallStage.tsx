@@ -1,7 +1,7 @@
 import type { RefObject } from "react";
 import { Link } from "react-router-dom";
 import { openWaitlist } from "@/lib/waitlist";
-import VoiceBars from "@/design-system/VoiceBars/VoiceBars";
+import CallOrb, { type CallState } from "@/design-system/CallOrb/CallOrb";
 import Logo from "@/site/Logo";
 import { callTheme } from "./callTheme";
 import type { CallLang } from "./speech";
@@ -11,14 +11,6 @@ import type { LiveCall, LiveProblem } from "./useLiveCall";
 const { t } = callTheme;
 
 const LANGS: [CallLang, string][] = [["en", "English"], ["hi", "हिन्दी · Hinglish"]];
-type Look = "idle" | "speaking" | "listening" | "thinking" | "ended";
-/** Dark enough in the middle for the white bars to be seen (3:1). */
-const CORES: Partial<Record<Look, string>> = {
-  speaking: "radial-gradient(circle at 30% 25%, #93C5FD 0%, #2563EB 28%, #1E3A8A 100%)",
-  listening: "radial-gradient(circle at 30% 25%, #6EE7B7 0%, #047857 28%, #064E3B 100%)",
-  thinking: "radial-gradient(circle at 30% 25%, #FDE68A 0%, #F59E0B 45%, #92400E 100%)",
-};
-const CORE_BASE = "radial-gradient(circle at 30% 25%, #C7D2FE 0%, #2563EB 42%, #0E7490 100%)";
 const glass = { background: t.glass, border: `1px solid ${t.glassLine}`, backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" } as const;
 
 /**
@@ -68,12 +60,11 @@ interface Props {
 /** The call itself: countdown ring, breathing core with bars that follow the real voices, captions, controls and lines to try. */
 export default function CallStage({ live, lang, setLang, checkBox, ready, onStart, onMessaging }: Props) {
   const { phase, inCall, remaining, limitS } = live;
-  const look: Look = phase === "connecting" ? "thinking" : phase === "live" ? (live.speaking ? "speaking" : "listening") : phase;
-  const active = look === "speaking" || look === "listening";
+  const look: CallState = phase === "live" ? (live.speaking ? "speaking" : "listening") : phase;
   const rs = Math.ceil(remaining);
-  const status: Record<Look, [string, string]> = {
+  const status: Record<CallState, [string, string]> = {
     idle: [ready ? "Ready to call" : "Checking you are a person…", t.text2],
-    thinking: ["Connecting…", t.warn],
+    connecting: ["Connecting…", t.warn],
     speaking: [live.wrapping ? "Wrapping up…" : "Agent speaking", t.brand],
     listening: [live.wrapping ? "Wrapping up…" : "Listening — speak now", t.green],
     ended: [live.trialEnded ? "Thanks for calling · recorded as a test" : "Call ended", t.text2],
@@ -83,7 +74,6 @@ export default function CallStage({ live, lang, setLang, checkBox, ready, onStar
   const lastAgent = [...live.lines].reverse().find((l) => l.who === "agent");
   const lastYou = [...live.lines].reverse().find((l) => l.who === "caller");
   const agentLine = lastAgent ? lastAgent.text : lang === "hi" ? "कॉल शुरू करें — एजेंट पहले आपका कोड माँगेगा।" : "Start the call — the agent will first ask for your code.";
-  const glowC = look === "listening" ? "16,185,129" : look === "thinking" ? "245,158,11" : "37,99,235";
 
   return (
     <section style={{ maxWidth: 1080, margin: "0 auto", padding: "8px 24px 40px" }}>
@@ -116,20 +106,11 @@ export default function CallStage({ live, lang, setLang, checkBox, ready, onStar
             <div style={{ position: "relative", width: 280, height: 280, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <div aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: 999, background: `conic-gradient(${rs <= 10 && phase === "live" ? t.danger : t.ringBrand} ${((remaining / limitS) * 360).toFixed(1)}deg, ${t.ringTrack} 0deg)`, transition: "background .5s linear" }} />
               <div aria-hidden="true" style={{ position: "absolute", inset: 5, borderRadius: 999, background: t.ringInner }} />
-              {[0, -1.1].map((delay) => (
-                <div key={delay} aria-hidden="true" style={{ position: "absolute", width: 196, height: 196, borderRadius: 999, border: `1.5px solid ${look === "listening" ? "rgba(16,185,129,.6)" : "rgba(37,99,235,.55)"}`, animation: "gcRing 2.2s ease-out infinite", animationDelay: `${delay}s`, animationPlayState: active ? "running" : "paused", opacity: active ? 1 : 0 }} />
-              ))}
-              <div style={{ position: "relative", width: 196, height: 196, borderRadius: 999, background: CORES[look] ?? CORE_BASE, boxShadow: `0 30px 80px rgba(${glowC},${inCall ? ".45" : ".28"}), inset 0 -10px 30px rgba(0,0,0,.18)`, display: "flex", alignItems: "center", justifyContent: "center", animation: "gcBreathe 3.6s ease-in-out infinite", transition: "background .6s, box-shadow .6s" }}>
-                <div aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: 999, background: "radial-gradient(60% 50% at 32% 24%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%)", opacity: active ? 0.35 : 1, transition: "opacity .6s" }} />
-                {active ? (
-                  // The agent's own voice while it speaks, the caller's microphone while it listens.
-                  <span style={{ position: "relative", display: "flex", color: "#FFFFFF" }}>
-                    <VoiceBars voices={live.voices} showing={live.speaking ? "agent" : "caller"} />
-                  </span>
-                ) : (
-                  <span style={{ position: "relative", width: 84, height: 84, borderRadius: 999, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(15,23,42,.18)" }}><Logo size={52} /></span>
-                )}
-              </div>
+              <CallOrb
+                state={look}
+                voices={live.voices}
+                mark={<span style={{ width: 84, height: 84, borderRadius: 999, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(15,23,42,.18)" }}><Logo size={52} /></span>}
+              />
             </div>
             <div style={{ marginTop: 18, fontFamily: mono, fontSize: 13, letterSpacing: ".04em", color: phase === "live" && rs <= 10 && !live.wrapping ? t.danger : t.text2 }}>
               {phase === "live" ? (live.wrapping ? "Time’s up · saying goodbye" : rs <= 10 ? `${rs} seconds left` : `0:${String(rs).padStart(2, "0")} remaining`) : live.trialEnded ? "0:00 · trial used" : `0:${String(limitS).padStart(2, "0")} free trial`}
