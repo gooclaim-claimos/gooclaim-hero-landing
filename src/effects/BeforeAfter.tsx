@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useId, useRef, useState, type PointerEvent as ReactPointerEvent, type CSSProperties, type ReactNode } from "react";
 
 /**
  * Before / after: two layers in the same box, a handle the visitor drags to
@@ -14,6 +14,10 @@ export const beforeAfterCss =
   `@media (max-width:480px){.gc-ba-tag{top:10px!important;letter-spacing:.02em!important;padding:4px 8px!important}.gc-ba-tag-l{left:10px!important}.gc-ba-tag-r{right:10px!important}}` +
   `.gc-ba-range:focus-visible + .gc-ba-handle .gc-ba-knob{outline:3px solid var(--gc-ba-focus,#60A5FA);outline-offset:3px}`;
 
+/** How far the box follows a drag past its edge: less and less, never more than 14px. */
+const GIVE = 14;
+const give = (past: number) => Math.sign(past) * GIVE * (1 - 1 / (Math.abs(past) / 40 + 1));
+
 interface Props {
   before: ReactNode;
   after: ReactNode;
@@ -28,10 +32,35 @@ interface Props {
 export default function BeforeAfter({ before, after, beforeLabel, afterLabel, start = 50, style, knob }: Props) {
   const [pos, setPos] = useState(start);
   const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+
+  // Dragged past an end, the box gives a little and springs back: the end is felt, not hit.
+  const onPointerDown = (down: ReactPointerEvent) => {
+    const el = box.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const { left, right } = el.getBoundingClientRect();
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== down.pointerId) return;
+      const past = e.clientX < left ? e.clientX - left : e.clientX > right ? e.clientX - right : 0;
+      el.style.transition = "none";
+      el.style.transform = past ? `translateX(${give(past)}px)` : "";
+    };
+    const end = (e: PointerEvent) => {
+      if (e.pointerId !== down.pointerId) return;
+      el.style.transition = "transform .5s cubic-bezier(.34,1.56,.64,1)";
+      el.style.transform = "";
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+  };
   const tag: CSSProperties = { position: "absolute", top: 16, zIndex: 2, padding: "6px 12px", borderRadius: 999, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, letterSpacing: ".08em", pointerEvents: "none", background: knob.bg, color: knob.fg, transition: "opacity .2s" };
 
   return (
-    <div style={{ position: "relative", display: "grid", overflow: "hidden", userSelect: "none", ["--gc-ba-focus" as string]: knob.focus, ...style }}>
+    <div ref={box} onPointerDown={onPointerDown} style={{ position: "relative", display: "grid", overflow: "hidden", userSelect: "none", ["--gc-ba-focus" as string]: knob.focus, ...style }}>
       <style>{beforeAfterCss}</style>
       <div style={{ gridArea: "1 / 1" }} aria-hidden={pos < 3}>
         {after}

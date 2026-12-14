@@ -9,8 +9,6 @@ const { t, css } = makeTheme("foot", {
   text: ["#0C0A09", "#F5F5F4"],
   text2: ["#57534E", "#A8A29E"],
   text3: ["#78716C", "#8C8783"],
-  btnBg: ["#0C0A09", "#F5F5F4"],
-  btnText: ["#FAFAF9", "#0C0A09"],
 });
 
 const LINKEDIN = "https://www.linkedin.com/in/kumar-mayank-392381168/";
@@ -28,6 +26,9 @@ const COLS: { title: string; links: FooterLink[] }[] = [
   { title: "CONTACT", links: [{ label: "contact@gooclaim.com", href: "mailto:contact@gooclaim.com" }, { label: "security@gooclaim.com", href: "mailto:security@gooclaim.com" }, { label: "LinkedIn", href: LINKEDIN }] },
 ];
 
+/** On a phone each link is tall enough for a thumb. */
+const FINGER_CSS = "@media (max-width:860px){.gc-foot-col{gap:0!important}.gc-foot-col>a{display:flex;align-items:center;min-height:44px}}";
+
 const mono = "'JetBrains Mono', monospace";
 
 function FooterAnchor({ link }: { link: FooterLink }) {
@@ -44,7 +45,7 @@ function FooterAnchor({ link }: { link: FooterLink }) {
 export default function Footer() {
   return (
     <footer style={{ borderTop: `1px solid ${t.border}`, background: t.bg, color: t.text, fontFamily: "Inter, system-ui, sans-serif" }}>
-      <ThemeStyle css={css} />
+      <ThemeStyle css={css + FINGER_CSS} />
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(32px, 4.44vw, 64px) 24px 32px", display: "flex", flexWrap: "wrap", gap: 40 }}>
         <div style={{ flex: "1 1 220px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 600, fontSize: 18, letterSpacing: "-0.02em" }}>
@@ -53,12 +54,12 @@ export default function Footer() {
           </div>
           <div style={{ marginTop: 10, fontSize: 14, color: t.text2 }}>The Claim OS for TPAs, Insurers and Hospitals.</div>
           <div style={{ marginTop: 16, fontFamily: mono, fontSize: 12, color: t.text3 }}>BENGALURU · INDIA</div>
-          <Link to="/try" style={{ display: "inline-block", marginTop: 20, padding: "10px 18px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500, textDecoration: "none" }}>
+          <Link to="/try" style={{ display: "inline-block", marginTop: 20, padding: "10px 18px", borderRadius: 999, border: `1px solid ${t.border}`, color: t.text, fontSize: 14, fontWeight: 500, textDecoration: "none" }}>
             Try it live
           </Link>
         </div>
         {COLS.map((c) => (
-          <div key={c.title} style={{ flex: "0 1 140px", display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
+          <div key={c.title} className="gc-foot-col" style={{ flex: "0 1 140px", display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
             <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3, marginBottom: 4 }}>{c.title}</div>
             {c.links.map((l) => (
               <FooterAnchor key={l.label} link={l} />

@@ -28,7 +28,7 @@ export default function Home() {
       <ThemeStyle css={homeCss} />
       <div className="gc-home" style={{ minHeight: "100svh", background: t.bg, color: t.text, fontFamily: "Inter, 'Noto Sans Devanagari', system-ui, sans-serif", fontSize: 16, lineHeight: 1.5, transition: "background .3s, color .3s" }}>
         <a href="#main" className="gc-skip">Skip to content</a>
-        <AnnouncementBar colors={{ bg: t.annBg, text: t.annText, btnBg: t.annBtnBg, btnText: t.annBtnText }} />
+        <AnnouncementBar colors={{ bg: t.annBg, text: t.annText }} />
         <Nav />
         <main id="main" tabIndex={-1}>
           <Hero />

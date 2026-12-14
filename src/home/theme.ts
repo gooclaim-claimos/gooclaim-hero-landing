@@ -26,8 +26,6 @@ const theme = makeTheme("home", {
   btnText: ["#FAFAF9", "#0C0A09"],
   annBg: ["#0C0A09", "#151A25"],
   annText: ["#E7E5E4", "#D6D3D1"],
-  annBtnBg: ["#FAFAF9", "#F5F5F4"],
-  annBtnText: ["#0C0A09", "#0C0A09"],
   ctaBg: ["#0C0A09", "#0F131C"],
   blue: ["#4338CA", "#A5B4FC"],
   blueSoft: ["#EEF2FF", "rgba(99,102,241,.16)"],
@@ -96,8 +94,15 @@ export const homeCss =
   theme.css +
   // Early-access bar + header above the hero; the hero fills the rest of the screen.
   `.gc-home{--gc-chrome:108px}[data-ann="off"] .gc-home{--gc-chrome:66px}` +
+  // Nothing that moves past the edge (the slider's give) may widen the page on a phone.
+  `.gc-home{overflow-x:clip}` +
   `.gc-home a{color:inherit;text-decoration:none}` +
   `.gc-home a:hover{opacity:.75}` +
+  // A small pill keeps its look and gets a finger-sized area around it.
+  `.gc-home .gc-hit{position:relative}.gc-home .gc-hit::after{content:"";position:absolute;inset:-6px -4px}` +
+  // Section headings wipe in from behind an edge as the section arrives (useReveal adds the classes).
+  `.gc-home .gc-reveal h2{clip-path:inset(-10% -5% 100% -5%);transform:translateY(.35em)}` +
+  `.gc-home .gc-reveal.gc-in h2{clip-path:inset(-10% -5% -25% -5%);transform:none;transition:clip-path .9s var(--gc-ease) .1s,transform .9s var(--gc-ease) .1s}` +
   // A button's words stay on one line.
   `.gc-home button,.gc-home .gc-btn{white-space:nowrap}` +
   `.gc-home button{font:inherit;cursor:pointer}` +
@@ -109,5 +114,8 @@ export const homeCss =
   `@keyframes gcDrift{0%{transform:translate(0,0)}50%{transform:translate(40px,-24px)}100%{transform:translate(0,0)}}` +
   `@keyframes gcBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}` +
   `@keyframes gcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}`;
+
+/** Every button that is not "Book a walkthrough": quiet, so the page has one primary action. */
+export const quietPill = { background: t.surface, color: t.text, border: `1px solid ${t.border}`, borderRadius: 999, fontWeight: 500, whiteSpace: "nowrap" } as const;
 
 export const mono = "'JetBrains Mono', monospace";

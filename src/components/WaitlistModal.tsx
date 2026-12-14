@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { track } from "@/lib/track";
 import { VOLUME_OPTIONS, WAITLIST_OPEN_EVENT, type WaitlistOpenDetail, sourceWithUtm } from "@/lib/waitlist";
 import { ThemeStyle } from "@/theme/ThemeProvider";
@@ -43,6 +43,30 @@ const PERSONAL_DOMAINS = new Set([
   "protonmail.com",
 ]);
 
+/** Common slips in a mail provider's name, and what was meant. */
+const DOMAIN_SLIPS: Record<string, string> = {
+  "gmial.com": "gmail.com",
+  "gmai.com": "gmail.com",
+  "gmail.co": "gmail.com",
+  "gmail.con": "gmail.com",
+  "gnail.com": "gmail.com",
+  "yaho.com": "yahoo.com",
+  "yahoo.con": "yahoo.com",
+  "outlok.com": "outlook.com",
+  "outlook.con": "outlook.com",
+  "hotmial.com": "hotmail.com",
+};
+
+/** What is wrong with a required field, or nothing. */
+function problem(key: keyof FieldErrors, value: string): string | undefined {
+  const v = value.trim();
+  if (key === "name") return v ? undefined : "Please enter your name.";
+  if (key === "company") return v ? undefined : "Please enter your company.";
+  return EMAIL_RE.test(v) ? undefined : "Please enter a full email address, like name@company.com.";
+}
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled])';
+
 const DEFAULT_COPY = {
   eyebrow: "20-minute walkthrough",
   headline: "Book a walkthrough.",
@@ -74,6 +98,11 @@ export default function WaitlistModal() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<SubmitState>({ phase: "idle" });
+  // Where the form opens from, and where the keyboard goes back to.
+  const [from, setFrom] = useState({ x: 0, y: 0, phone: false });
+  const pressed = useRef<HTMLElement | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const companyRef = useRef<HTMLInputElement>(null);
@@ -89,10 +118,27 @@ export default function WaitlistModal() {
         subhead: detail?.subhead || DEFAULT_COPY.subhead,
       });
       setState({ phase: "idle" });
+      // Safari does not focus a clicked button, so the last press is remembered too.
+      const focused = document.activeElement;
+      const el = focused instanceof HTMLElement && focused !== document.body ? focused : pressed.current;
+      opener.current = el;
+      const r = el?.getBoundingClientRect();
+      setFrom({
+        x: r ? r.left + r.width / 2 - window.innerWidth / 2 : 0,
+        y: r ? r.top + r.height / 2 - window.innerHeight / 2 : 0,
+        phone: window.innerWidth < 640,
+      });
       setOpen(true);
     };
+    const onPress = (e: PointerEvent) => {
+      pressed.current = e.target instanceof Element ? e.target.closest<HTMLElement>("a, button") : null;
+    };
     window.addEventListener(WAITLIST_OPEN_EVENT, handler);
-    return () => window.removeEventListener(WAITLIST_OPEN_EVENT, handler);
+    window.addEventListener("pointerdown", onPress, { passive: true });
+    return () => {
+      window.removeEventListener(WAITLIST_OPEN_EVENT, handler);
+      window.removeEventListener("pointerdown", onPress);
+    };
   }, []);
 
   // Lock body scroll while open
@@ -107,14 +153,27 @@ export default function WaitlistModal() {
     }
   }, [open]);
 
-  // ESC to close
+  // ESC closes; Tab stays inside the form; closing gives the keyboard back.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab" || !panel.current) return;
+      const all = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null);
+      const first = all[0];
+      const last = all[all.length - 1];
+      const at = document.activeElement;
+      const outside = !panel.current.contains(at);
+      if (e.shiftKey ? at === first || outside : at === last || outside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener.current?.focus({ preventScroll: true });
+    };
   }, [open]);
 
   // Focus first field on open
@@ -125,9 +184,10 @@ export default function WaitlistModal() {
     }
   }, [open, state.phase]);
 
-  // Reset form a moment after closing
+  // A sent form is cleared a moment after closing. An unsent one keeps what was
+  // typed (in memory only), so a slip on the backdrop loses nothing.
   useEffect(() => {
-    if (!open) {
+    if (!open && state.phase === "success") {
       const t = setTimeout(() => {
         setForm(EMPTY_FORM);
         setErrors({});
@@ -135,25 +195,40 @@ export default function WaitlistModal() {
       }, 400);
       return () => clearTimeout(t);
     }
-  }, [open]);
+  }, [open, state.phase]);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (key in errors) setErrors((prev) => ({ ...prev, [key]: undefined }));
   }
 
+  // Checked when the visitor leaves a field, never while typing; an empty field waits for submit.
+  function check(key: keyof FieldErrors) {
+    if (form[key].trim()) setErrors((prev) => ({ ...prev, [key]: problem(key, form[key]) }));
+  }
+
   const emailDomain = form.work_email.trim().toLowerCase().split("@")[1] || "";
   const personalEmail = EMAIL_RE.test(form.work_email.trim()) && PERSONAL_DOMAINS.has(emailDomain);
+
+  const meant = DOMAIN_SLIPS[emailDomain];
+  const emailHint = meant ? (
+    <>
+      Did you mean{" "}
+      <button type="button" onClick={() => update("work_email", `${form.work_email.trim().split("@")[0]}@${meant}`)} style={{ padding: "4px 0", border: "none", background: "none", color: t.brand, font: "inherit", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer" }}>
+        {meant}
+      </button>
+      ?
+    </>
+  ) : personalEmail ? (
+    "A work email helps us find your team faster."
+  ) : undefined;
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (state.phase === "submitting") return;
 
     // Every problem at once, each under its own field; focus the first.
-    const next: FieldErrors = {};
-    if (!form.name.trim()) next.name = "Please enter your name.";
-    if (!EMAIL_RE.test(form.work_email.trim())) next.work_email = "Please enter a valid email address.";
-    if (!form.company.trim()) next.company = "Please enter your company.";
+    const next: FieldErrors = { name: problem("name", form.name), work_email: problem("work_email", form.work_email), company: problem("company", form.company) };
     setErrors(next);
     if (next.name) return nameRef.current?.focus();
     if (next.work_email) return emailRef.current?.focus();
@@ -192,6 +267,7 @@ export default function WaitlistModal() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <AnimatePresence>
       {open && (
         <motion.div
@@ -218,19 +294,21 @@ export default function WaitlistModal() {
 
           {/* Panel */}
           <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.98 }}
+            ref={panel}
+            // A phone gets a sheet from the bottom; a wide screen, a panel that grows out of the button pressed.
+            initial={from.phone ? { y: "100%" } : { opacity: 0, scale: 0.86 }}
+            animate={from.phone ? { y: 0 } : { opacity: 1, scale: 1 }}
+            exit={from.phone ? { y: "100%" } : { opacity: 0, scale: 0.92 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 m-0 flex max-h-[94dvh] w-full max-w-[960px] flex-col overflow-clip rounded-t-[28px] sm:m-4 sm:rounded-[28px] lg:grid lg:min-h-[600px] lg:grid-cols-[0.82fr_1.18fr]"
-            style={{ background: t.surface, color: t.text, border: `1px solid ${t.border}`, boxShadow: t.shadow }}
+            style={{ background: t.surface, color: t.text, border: `1px solid ${t.border}`, boxShadow: t.shadow, transformOrigin: `calc(50% + ${from.x}px) calc(50% + ${from.y}px)` }}
           >
             {/* Close */}
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close"
-              className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full"
+              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full"
               style={{ border: `1px solid ${t.border}`, background: t.surface, color: t.text2, cursor: "pointer" }}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -293,7 +371,7 @@ export default function WaitlistModal() {
 
                     <form onSubmit={onSubmit} noValidate style={{ marginTop: 26, display: "flex", flexDirection: "column", gap: 16 }}>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <Field ref={nameRef} id="wl-name" label="Full name" value={form.name} onChange={(v) => update("name", v)} placeholder="Your name" autoComplete="name" required error={errors.name} />
+                        <Field ref={nameRef} id="wl-name" label="Full name" value={form.name} onChange={(v) => update("name", v)} onBlur={() => check("name")} placeholder="Your name" autoComplete="name" required error={errors.name} />
                         <Field
                           ref={emailRef}
                           id="wl-email"
@@ -301,14 +379,15 @@ export default function WaitlistModal() {
                           type="email"
                           value={form.work_email}
                           onChange={(v) => update("work_email", v)}
+                          onBlur={() => check("work_email")}
                           placeholder="name@company.com"
                           autoComplete="email"
                           inputMode="email"
                           required
                           error={errors.work_email}
-                          hint={personalEmail ? "A work email helps us find your team faster." : undefined}
+                          hint={emailHint}
                         />
-                        <Field ref={companyRef} id="wl-company" label="Company" value={form.company} onChange={(v) => update("company", v)} placeholder="TPA, insurer or hospital" autoComplete="organization" required error={errors.company} />
+                        <Field ref={companyRef} id="wl-company" label="Company" value={form.company} onChange={(v) => update("company", v)} onBlur={() => check("company")} placeholder="TPA, insurer or hospital" autoComplete="organization" required error={errors.company} />
                         <Field id="wl-role" label="Role" value={form.role} onChange={(v) => update("role", v)} placeholder="Head of Claims, COO…" autoComplete="organization-title" optional />
                       </div>
 
@@ -372,5 +451,6 @@ export default function WaitlistModal() {
         </motion.div>
       )}
     </AnimatePresence>
+    </MotionConfig>
   );
 }
