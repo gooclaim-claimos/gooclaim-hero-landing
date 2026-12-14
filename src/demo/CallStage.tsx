@@ -1,6 +1,7 @@
 import type { RefObject } from "react";
 import { Link } from "react-router-dom";
 import { openWaitlist } from "@/lib/waitlist";
+import VoiceBars from "@/design-system/VoiceBars/VoiceBars";
 import Logo from "@/site/Logo";
 import { callTheme } from "./callTheme";
 import type { CallLang } from "./speech";
@@ -10,11 +11,11 @@ import type { LiveCall, LiveProblem } from "./useLiveCall";
 const { t } = callTheme;
 
 const LANGS: [CallLang, string][] = [["en", "English"], ["hi", "हिन्दी · Hinglish"]];
-const BARS = [22, 38, 52, 30, 46, 26, 40].map((h, i) => ({ h: `${h}px`, d: `${(-i * 0.12).toFixed(2)}s` }));
 type Look = "idle" | "speaking" | "listening" | "thinking" | "ended";
+/** Dark enough in the middle for the white bars to be seen (3:1). */
 const CORES: Partial<Record<Look, string>> = {
-  speaking: "radial-gradient(circle at 30% 25%, #BFDBFE 0%, #3B82F6 45%, #1E3A8A 100%)",
-  listening: "radial-gradient(circle at 30% 25%, #A7F3D0 0%, #10B981 45%, #065F46 100%)",
+  speaking: "radial-gradient(circle at 30% 25%, #93C5FD 0%, #2563EB 28%, #1E3A8A 100%)",
+  listening: "radial-gradient(circle at 30% 25%, #6EE7B7 0%, #047857 28%, #064E3B 100%)",
   thinking: "radial-gradient(circle at 30% 25%, #FDE68A 0%, #F59E0B 45%, #92400E 100%)",
 };
 const CORE_BASE = "radial-gradient(circle at 30% 25%, #C7D2FE 0%, #2563EB 42%, #0E7490 100%)";
@@ -64,7 +65,7 @@ interface Props {
   onMessaging?: () => void;
 }
 
-/** The call itself: countdown ring, breathing core, captions, controls and lines to try. */
+/** The call itself: countdown ring, breathing core with bars that follow the real voices, captions, controls and lines to try. */
 export default function CallStage({ live, lang, setLang, checkBox, ready, onStart, onMessaging }: Props) {
   const { phase, inCall, remaining, limitS } = live;
   const look: Look = phase === "connecting" ? "thinking" : phase === "live" ? (live.speaking ? "speaking" : "listening") : phase;
@@ -113,25 +114,24 @@ export default function CallStage({ live, lang, setLang, checkBox, ready, onStar
 
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "36px 0 8px" }}>
             <div style={{ position: "relative", width: 280, height: 280, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <div aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: 999, background: `conic-gradient(${rs <= 10 && phase === "live" ? "#F59E0B" : t.ringBrand} ${((remaining / limitS) * 360).toFixed(1)}deg, ${t.ringTrack} 0deg)`, transition: "background .5s linear" }} />
+              <div aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: 999, background: `conic-gradient(${rs <= 10 && phase === "live" ? t.danger : t.ringBrand} ${((remaining / limitS) * 360).toFixed(1)}deg, ${t.ringTrack} 0deg)`, transition: "background .5s linear" }} />
               <div aria-hidden="true" style={{ position: "absolute", inset: 5, borderRadius: 999, background: t.ringInner }} />
               {[0, -1.1].map((delay) => (
                 <div key={delay} aria-hidden="true" style={{ position: "absolute", width: 196, height: 196, borderRadius: 999, border: `1.5px solid ${look === "listening" ? "rgba(16,185,129,.6)" : "rgba(37,99,235,.55)"}`, animation: "gcRing 2.2s ease-out infinite", animationDelay: `${delay}s`, animationPlayState: active ? "running" : "paused", opacity: active ? 1 : 0 }} />
               ))}
               <div style={{ position: "relative", width: 196, height: 196, borderRadius: 999, background: CORES[look] ?? CORE_BASE, boxShadow: `0 30px 80px rgba(${glowC},${inCall ? ".45" : ".28"}), inset 0 -10px 30px rgba(0,0,0,.18)`, display: "flex", alignItems: "center", justifyContent: "center", animation: "gcBreathe 3.6s ease-in-out infinite", transition: "background .6s, box-shadow .6s" }}>
-                <div aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: 999, background: "radial-gradient(60% 50% at 32% 24%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%)" }} />
-                {look === "speaking" ? (
-                  <div aria-hidden="true" style={{ position: "relative", display: "flex", alignItems: "center", gap: 5, height: 56 }}>
-                    {BARS.map((b, i) => (
-                      <span key={i} style={{ width: 5, height: b.h, borderRadius: 6, background: "rgba(255,255,255,.95)", transformOrigin: "center", animation: "gcBar .9s ease-in-out infinite", animationDelay: b.d }} />
-                    ))}
-                  </div>
+                <div aria-hidden="true" style={{ position: "absolute", inset: 0, borderRadius: 999, background: "radial-gradient(60% 50% at 32% 24%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%)", opacity: active ? 0.35 : 1, transition: "opacity .6s" }} />
+                {active ? (
+                  // The agent's own voice while it speaks, the caller's microphone while it listens.
+                  <span style={{ position: "relative", display: "flex", color: "#FFFFFF" }}>
+                    <VoiceBars voices={live.voices} showing={live.speaking ? "agent" : "caller"} />
+                  </span>
                 ) : (
                   <span style={{ position: "relative", width: 84, height: 84, borderRadius: 999, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(15,23,42,.18)" }}><Logo size={52} /></span>
                 )}
               </div>
             </div>
-            <div style={{ marginTop: 18, fontFamily: mono, fontSize: 13, letterSpacing: ".04em", color: t.text2 }}>
+            <div style={{ marginTop: 18, fontFamily: mono, fontSize: 13, letterSpacing: ".04em", color: phase === "live" && rs <= 10 && !live.wrapping ? t.danger : t.text2 }}>
               {phase === "live" ? (live.wrapping ? "Time’s up · saying goodbye" : rs <= 10 ? `${rs} seconds left` : `0:${String(rs).padStart(2, "0")} remaining`) : live.trialEnded ? "0:00 · trial used" : `0:${String(limitS).padStart(2, "0")} free trial`}
             </div>
             <div aria-live="polite" style={{ marginTop: 4, fontSize: 14, fontWeight: 500, color: statusColor }}>{statusText}</div>
@@ -167,18 +167,18 @@ export default function CallStage({ live, lang, setLang, checkBox, ready, onStar
             <div role="alert" className="gc-row-in" style={{ maxWidth: 560, margin: "16px auto 0", padding: "18px 20px", borderRadius: 20, ...glass, textAlign: "center" }}>
               <div style={{ fontSize: 16, fontWeight: 600, color: t.text }}>{PROBLEMS[live.problem].title}</div>
               <div style={{ fontSize: 14, color: t.text2, marginTop: 6 }}>{PROBLEMS[live.problem].body}</div>
-              {live.problemRef && <div style={{ fontFamily: mono, fontSize: 11, color: t.text3, marginTop: 8 }}>Ref: {live.problemRef}</div>}
+              {live.problemRef && <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, color: t.text3, marginTop: 8 }}>Ref: {live.problemRef}</div>}
               {PROBLEMS[live.problem].offer && (
                 <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginTop: 14 }}>
-                  <button type="button" onClick={() => openWaitlist(`call-${live.problem}`)} style={{ padding: "11px 18px", borderRadius: 999, border: "none", background: t.btnBg, color: t.btnText, font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+                  <button type="button" onClick={() => openWaitlist(`call-${live.problem}`)} style={{ minHeight: 44, padding: "0 18px", borderRadius: 999, border: "none", background: t.btnBg, color: t.btnText, font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
                     Book a walkthrough
                   </button>
                   {onMessaging ? (
-                    <button type="button" onClick={onMessaging} style={{ padding: "11px 18px", borderRadius: 999, border: `1px solid ${t.glassLine}`, color: t.text, fontSize: 14, fontWeight: 500 , background: "transparent", cursor: "pointer" }}>
+                    <button type="button" onClick={onMessaging} style={{ minHeight: 44, padding: "0 18px", borderRadius: 999, border: `1px solid ${t.glassLine}`, color: t.text, fontSize: 14, fontWeight: 500 , background: "transparent", cursor: "pointer" }}>
                       Try the messaging demo
                     </button>
                   ) : (
-                    <Link to="/try" style={{ padding: "11px 18px", borderRadius: 999, border: `1px solid ${t.glassLine}`, color: t.text, fontSize: 14, fontWeight: 500 }}>
+                    <Link to="/try" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 18px", borderRadius: 999, border: `1px solid ${t.glassLine}`, color: t.text, fontSize: 14, fontWeight: 500 }}>
                       Try the messaging demo
                     </Link>
                   )}
@@ -188,11 +188,11 @@ export default function CallStage({ live, lang, setLang, checkBox, ready, onStar
           )}
 
           <div style={{ marginTop: 32, paddingTop: 24, borderTop: `1px solid ${t.glassLine}` }}>
-            <div style={{ textAlign: "center", fontFamily: mono, fontSize: 11, letterSpacing: ".1em", color: t.text3 }}>THINGS YOU CAN ASK</div>
+            <div style={{ textAlign: "center", fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".1em", color: t.text3 }}>THINGS YOU CAN ASK</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 10, marginTop: 14 }}>
               {ASK[lang].map(([k, label]) => (
                 <div key={k} style={{ textAlign: "left", padding: "14px 16px", borderRadius: 16, ...glass, color: t.text, fontSize: 14 }}>
-                  <span style={{ display: "block", fontFamily: mono, fontSize: 10, letterSpacing: ".06em", color: t.text3 }}>{k}</span>
+                  <span style={{ display: "block", fontFamily: mono, fontSize: 11, fontWeight: 500, letterSpacing: ".06em", color: t.text3 }}>{k}</span>
                   <span lang={/[ऀ-ॿ]/.test(label) ? "hi" : undefined} style={{ display: "block", marginTop: 4 }}>“{label}”</span>
                 </div>
               ))}
@@ -200,7 +200,7 @@ export default function CallStage({ live, lang, setLang, checkBox, ready, onStar
           </div>
 
           <div style={{ marginTop: 24, padding: "20px 22px", borderRadius: 20, ...glass }}>
-            <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".1em", color: t.text3 }}>HOW VERIFICATION WORKS</div>
+            <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".1em", color: t.text3 }}>HOW VERIFICATION WORKS</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 18, marginTop: 14, textAlign: "left" }}>
               {VERIFY.map((v) => (
                 <div key={v.k}>
@@ -217,7 +217,7 @@ export default function CallStage({ live, lang, setLang, checkBox, ready, onStar
                 <div style={{ fontWeight: 600 }}>That was your {limitS} seconds.</div>
                 <div style={{ fontSize: 14, opacity: 0.75 }}>Hear the agent on your own claims, in your members’ languages.</div>
               </div>
-              <button type="button" onClick={() => openWaitlist("call-trial-ended")} style={{ padding: "11px 18px", borderRadius: 999, border: "none", background: t.btnText, color: t.btnBg, font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+              <button type="button" onClick={() => openWaitlist("call-trial-ended")} style={{ minHeight: 44, padding: "0 18px", borderRadius: 999, border: "none", background: t.btnText, color: t.btnBg, font: "inherit", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
                 Book a walkthrough
               </button>
             </div>

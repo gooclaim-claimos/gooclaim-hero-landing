@@ -107,7 +107,7 @@ export default function TryIt() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 16 }}>
             {RULES.map((r) => (
               <div key={r.k} style={{ padding: 24, borderRadius: 20, border: `1px solid ${t.border}`, background: t.surface }}>
-                <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.brand }}>{r.k}</div>
+                <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.brand }}>{r.k}</div>
                 <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 8 }}>{r.title}</div>
                 <div style={{ fontSize: 14, color: t.text2, marginTop: 6 }}>{r.desc}</div>
               </div>

@@ -47,12 +47,12 @@ export default function LiveVoice({
 
         <section style={{ maxWidth: 1080, margin: "0 auto", padding: "8px 24px 40px", display: "flex", flexWrap: "wrap", gap: 16 }}>
           <div style={{ ...card, flex: "1.3 1 420px" }}>
-            <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.text3 }}>TRANSCRIPT</div>
+            <div style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3 }}>TRANSCRIPT</div>
             <div ref={transcript} style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 14, maxHeight: 320, overflowY: "auto" }}>
               {lines.length === 0 && <div style={{ fontSize: 14, color: t.text3 }}>The conversation appears here as you talk.</div>}
               {lines.map((ln, i) => (
                 <div key={i} style={{ display: "flex", gap: 14 }}>
-                  <span style={{ flex: "none", width: 72, fontFamily: mono, fontSize: 10, letterSpacing: ".05em", paddingTop: 4, color: ln.who === "agent" ? t.brand : t.text3 }}>
+                  <span style={{ flex: "none", width: 72, fontFamily: mono, fontSize: 11, fontWeight: 500, letterSpacing: ".05em", paddingTop: 4, color: ln.who === "agent" ? t.brand : t.text3 }}>
                     {(ln.who === "agent" ? "AGENT" : "YOU") + LANG_TAG[ln.lang]}
                   </span>
                   <span lang={ln.lang === "hi" ? "hi" : undefined} style={{ fontSize: 15, color: t.text }}>{ln.text}</span>
@@ -62,7 +62,7 @@ export default function LiveVoice({
           </div>
           <div style={card}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.text3 }}>THIS CALL</span>
+              <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em", color: t.text3 }}>THIS CALL</span>
               <span style={{ fontSize: 12, color: t.green }}>● Recorded as a test</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 10, maxHeight: 320, overflowY: "auto" }}>
@@ -74,7 +74,7 @@ export default function LiveVoice({
                   <div key={log.length - i} style={{ padding: "10px 0", borderBottom: `1px solid ${t.border}` }}>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                       <span style={{ fontFamily: mono, fontSize: 12 }}>{lg.ev}</span>
-                      <span style={{ fontFamily: mono, fontSize: 11, color: t.text3 }}>{lg.time}</span>
+                      <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, color: t.text3 }}>{lg.time}</span>
                     </div>
                     <div style={{ fontSize: 13, color: t.text2 }}>{lg.detail}</div>
                   </div>

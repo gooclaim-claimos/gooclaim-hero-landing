@@ -56,7 +56,7 @@ export default function VoiceCall() {
           <ol aria-label="How verification works" style={{ listStyle: "none", padding: 0, margin: "28px auto 0", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 10, maxWidth: 1040 }}>
             {VERIFY_STEPS.map((v, i) => (
               <li key={v} style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 14px 8px 8px", borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, fontSize: 13, color: t.text2, textAlign: "left" }}>
-                <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, background: t.brandGrad, color: "#fff", fontSize: 11, fontWeight: 600, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
+                <span style={{ flex: "none", width: 22, height: 22, borderRadius: 999, background: t.brandGrad, color: "#fff", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
                 {v}
               </li>
             ))}
