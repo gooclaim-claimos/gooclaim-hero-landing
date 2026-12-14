@@ -4,7 +4,7 @@ import LazyParticleLogo from "@/effects/LazyParticleLogo";
 import Magnetic from "@/effects/Magnetic";
 import { openWaitlist } from "@/lib/waitlist";
 import { eyebrow, h2 } from "./Problem";
-import { glow, mono, t } from "./theme";
+import { glow, mono, quietPill, t } from "./theme";
 
 const STEPS = [
   { n: "1", title: "Connect your claims system", desc: "By API, a secure file drop or a batch upload. Your knowledge library joins the same way.", note: "Read-only. Nothing is ever written back." },
@@ -30,7 +30,7 @@ export function Voice() {
             <span style={chip} lang="hi">हिन्दी</span>
             <span style={chip}>Hinglish</span>
           </div>
-          <Link to="/call" className="gc-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 24, padding: "12px 20px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 15, fontWeight: 500 }}>Try a 30-second call</Link>
+          <Link to="/call" style={{ ...quietPill, display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 24, padding: "0 20px", fontSize: 15 }}>Try a 30-second call</Link>
         </div>
         <div style={{ flex: "1.2 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: 10, fontSize: 14 }}>
           <div style={{ ...bubble, maxWidth: "88%" }}>

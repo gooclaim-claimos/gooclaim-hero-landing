@@ -50,7 +50,7 @@ export const heroCss =
   // Small phones: the first line still fits on one line.
   `@media (max-width:391px){.gc-hero h1{font-size:10.2vw}}` +
   `@media (max-width:1179px){.gc-hero-floats{display:none}}` +
-  `@media (max-width:1023px){.gc-hero{min-height:0}.gc-hero-grid{grid-template-columns:minmax(0,1fr);text-align:center}.gc-hero-copy{align-items:center!important}.gc-hero-row{justify-content:center}.gc-hero-board{justify-content:center}}` +
+  `@media (max-width:1023px){.gc-hero{min-height:0}.gc-hero-grid{grid-template-columns:minmax(0,1fr);text-align:center}.gc-hero-copy{align-items:center!important}.gc-hero-row{justify-content:center}.gc-hero-board{justify-content:center!important}}` +
   `@media (max-height:720px) and (min-width:1024px){.gc-hero-lead{font-size:16px!important;margin-top:16px!important}.gc-hero-ctas{margin-top:22px!important}}`;
 
 export default function Hero() {
@@ -94,12 +94,11 @@ export default function Hero() {
               </Link>
             </Magnetic>
           </div>
-          <div className="gc-hero-row" style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 13, color: t.text3}}>
+          <div className="gc-hero-row" style={{ marginTop: 18, display: "flex", alignItems: "center", gap: "12px 8px", flexWrap: "wrap", fontSize: 13, color: t.text3 }}>
             <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, letterSpacing: ".08em" }}>BUILT FOR</span>
             {BUILT_FOR.map((s) => (
-              <Link key={s.to} to={s.to} style={{ ...glassPill, display: "inline-flex", alignItems: "center", minHeight: 32, padding: "0 12px", borderRadius: 999, color: t.text2, fontWeight: 500 }}>{s.label}</Link>
+              <Link key={s.to} to={s.to} className="gc-hit" style={{ ...glassPill, display: "inline-flex", alignItems: "center", minHeight: 34, padding: "0 12px", borderRadius: 999, color: t.text2, fontWeight: 500 }}>{s.label}</Link>
             ))}
-            <Link to="/try" style={{ marginLeft: 6, minHeight: 32, display: "inline-flex", alignItems: "center", fontSize: 14, color: t.text2 }}>or message the claims desk →</Link>
           </div>
         </div>
         <div className="gc-hero-board" style={{ display: "flex", justifyContent: "flex-end" }}>

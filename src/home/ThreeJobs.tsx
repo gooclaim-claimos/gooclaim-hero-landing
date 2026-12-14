@@ -2,7 +2,7 @@ import { type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { SAMPLE_CLAIM, SAMPLE_QUEUE } from "@/data/sampleClaim";
 import { eyebrow, h2 } from "./Problem";
-import { mono, t } from "./theme";
+import { mono, quietPill, t } from "./theme";
 import { useSampleDates } from "./useSampleDates";
 
 // Most urgent first, and the pill says how long is left in words: the colour only repeats it.
@@ -21,7 +21,7 @@ const LEDGER = [
 
 const h3: CSSProperties = { margin: "12px 0 0", fontSize: 36, lineHeight: 1.1, fontWeight: 500, letterSpacing: "-0.03em" };
 const lead: CSSProperties = { margin: "14px 0 0", color: t.text2, fontSize: 17 };
-const pill: CSSProperties = { display: "inline-block", whiteSpace: "nowrap", marginTop: 26, padding: "11px 20px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500 };
+const pill: CSSProperties = { ...quietPill, display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 26, padding: "0 20px", fontSize: 14 };
 const card: CSSProperties = { margin: "0 auto", background: t.surface, border: `1px solid ${t.border}`, borderRadius: 22 };
 const sample = <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 500, color: t.text3 }}>SAMPLE</span>;
 
