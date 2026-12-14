@@ -4,7 +4,7 @@ import OrbitRings, { type Ring } from "@/effects/OrbitRings";
 import ConnectorIcon from "@/site/ConnectorIcon";
 import { eyebrow, h2 } from "./Problem";
 import { GOOCLAIM, ICON, Icon } from "./osParts";
-import { t } from "./theme";
+import { quietPill, t } from "./theme";
 
 /**
  * 03 · Connects — the tools a tenant already runs, on two rings around
@@ -94,7 +94,7 @@ export default function Connects() {
             {legend(t.osCyan, "Middle ring · where your knowledge lives")}
             {legend(t.osGreen, "Outer ring · where your team works")}
           </div>
-          <Link to="/platform#connectors" className="gc-btn" style={{ display: "inline-flex", marginTop: 28, padding: "12px 20px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 15, fontWeight: 500 }}>
+          <Link to="/platform#connectors" style={{ ...quietPill, display: "inline-flex", alignItems: "center", minHeight: 44, marginTop: 28, padding: "0 20px", fontSize: 15 }}>
             See every connector →
           </Link>
         </div>

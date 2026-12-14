@@ -1,4 +1,4 @@
-import { forwardRef, type HTMLAttributes } from "react";
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { BOOKING_URL, bookingLink } from "@/lib/booking";
 import { t } from "./tokens";
 
@@ -15,6 +15,7 @@ interface FieldProps {
   label: string;
   value: string;
   onChange: (v: string) => void;
+  onBlur?: () => void;
   type?: string;
   placeholder?: string;
   autoComplete?: string;
@@ -22,11 +23,11 @@ interface FieldProps {
   required?: boolean;
   optional?: boolean;
   error?: string;
-  hint?: string;
+  hint?: ReactNode;
 }
 
 export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
-  { id, label, value, onChange, type = "text", placeholder, autoComplete, inputMode, required, optional, error, hint },
+  { id, label, value, onChange, onBlur, type = "text", placeholder, autoComplete, inputMode, required, optional, error, hint },
   ref,
 ) {
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
@@ -42,6 +43,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
         placeholder={placeholder}
         autoComplete={autoComplete}
         inputMode={inputMode}
@@ -51,7 +53,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         className="lg-field"
       />
       {error ? (
-        <p id={`${id}-error`} style={{ margin: "6px 0 0", fontSize: 12, color: t.red }}>
+        <p id={`${id}-error`} role="alert" style={{ margin: "6px 0 0", fontSize: 12, color: t.red }}>
           {error}
         </p>
       ) : hint ? (
@@ -67,7 +69,7 @@ export function SuccessPanel({ form, onClose }: { form: WaitlistForm; onClose: (
   const name = form.name;
   return (
     <div style={{ minHeight: 420, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "24px 0", textAlign: "center" }}>
-      <div style={{ marginBottom: 22, display: "inline-flex", width: 64, height: 64, borderRadius: 999, alignItems: "center", justifyContent: "center", background: t.greenSoft, color: t.green }}>
+      <div className="gc-confirm" style={{ marginBottom: 22, display: "inline-flex", width: 64, height: 64, borderRadius: 999, alignItems: "center", justifyContent: "center", background: t.greenSoft, color: t.green }}>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <polyline points="20 6 9 17 4 12" />
         </svg>
