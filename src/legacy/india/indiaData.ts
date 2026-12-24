@@ -105,10 +105,11 @@ export const STEPS = [
   { title: "Go live, watched", body: "One workflow at a time. The first days are monitored closely.", yours: "Any workflow pauses in a click.", hue: "#F97316" },
 ];
 
-/** The four questions buyers ask first (the old home FAQ, first four). */
+/** The questions buyers ask first (the old home FAQ, first four, and the hospital's). */
 export const FAQS = [
   { q: "Do we have to replace our claims system?", a: "No. Gooclaim OS reads from the claims system you already run — by API, a secure file drop or a batch upload — and never writes back to it. Your system stays the source of truth." },
   { q: "Does the AI write messages to our members?", a: "No. Members only ever receive messages your team has approved. The AI decides which approved message fits, and every value in it is checked against your record before it is sent." },
   { q: "What happens when the AI isn't sure?", a: "It hands the case to a person on your team, with the reason and what it already checked. It never guesses an answer to a member." },
+  { q: "What does it do for a hospital's insurance desk?", a: "It checks a cashless request before your desk sends it and says what is missing, times the 1-hour and 3-hour limits, and tells your team the moment the insurer or the TPA raises a query. Your desk sends every request, and there is nothing to install." },
   { q: "Is it only for health insurance?", a: "No. Every claim — health, motor or life — has the same moments: a status to tell, documents to collect, a reason to explain and a clock to beat. Gooclaim OS is built on those. We started with health, where the clock is strictest. Running another line of insurance? Talk to us." },
 ];

@@ -37,12 +37,12 @@ export const SEO_HOME: PageSEO = {
 };
 
 export const SEO_INDIA: PageSEO = {
-  title: "Gooclaim OS India · The Claim OS for India's TPAs and Insurers",
+  title: "Gooclaim OS India · The Claim OS for India's TPAs, Insurers and Hospitals",
   description:
-    "Gooclaim OS for India: IRDAI's 1-hour, 3-hour and 15-day clocks on every claim, DPDP consent before a word, and members answered on messaging tools and email in English, Hindi and Hinglish.",
+    "Gooclaim OS for India: IRDAI's 1-hour, 3-hour and 15-day clocks on every claim, DPDP consent before a word, members answered in English, Hindi and Hinglish, and a hospital's insurance desk told whose turn it is.",
   keywords:
     "claims automation India, IRDAI cashless, IRDAI 15 days, DPDP compliance, TPA software India, health insurance claims India",
-  ogImage: "/og-india-v2.png",
+  ogImage: "/og-india-v3.png",
   locale: "en_IN",
 };
 
@@ -114,7 +114,7 @@ export const SEO_SECURITY: PageSEO = {
 export function buildUseCaseSEO(slug: string, label: string): PageSEO {
   return {
     title: `${label} · Solutions · Gooclaim OS`,
-    description: `Gooclaim OS for ${label}. The agentic claims operating system built for TPAs and insurers to handle ${label.toLowerCase()} workflows end-to-end — multi-channel, audit-grade, compliant by design.`,
+    description: `Gooclaim OS for ${label}. The agentic claims operating system built for TPAs, insurers and hospitals: multi-channel, audit-grade, compliant by design.`,
     keywords: `Gooclaim OS ${label}, ${label} insurance AI, claims automation ${label}`,
     ogImage: `/og-home-v3.png`,
     ...(slug ? {} : {}),
