@@ -81,7 +81,7 @@ export function IndiaGoLive() {
 export function IndiaFaq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <Section id="faq" narrow eyebrow="Questions" title="The questions TPAs ask." muted="Answered plainly.">
+    <Section id="faq" narrow eyebrow="Questions" title="The questions TPAs, insurers and hospitals ask." muted="Answered plainly.">
       <div style={{ borderTop: `1px solid ${t.border}` }}>
         {FAQS.map((f, i) => {
           const isOpen = open === i;
